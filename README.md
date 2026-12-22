@@ -24,6 +24,9 @@
 | **Phase 12A–13** | Real 13.8 GB Pretrained `OLMoE-1B-7B-0125-Instruct` | Ran 6.9B (16L×64E, 13.8 GB BF16) on 12 GB RTX 3080 Ti (`4.0–7.1 GB` VRAM, `max_diff=0.0`); INT4 achieved `3.88×` compression (`93.2%` Hit in `3.35 GB` VRAM); Confidence-Gated Prefetch skipped 20,535 wasted transfers. |
 | **Phase 14A** | **`FastOLMoE` Batched BMM + `O(1)` Eviction** | **`6.42 → 21.08–22.35 tok/s` (`3.28×`, 100.0% parity)**; `O(1)` eviction resolved Phase 13's Python overhead so **`TravAI_Sleep` beat `LRU` by `+4.9%` including Sleep cost**. |
 | **Phase 15–15B** | **`TurboOLMoE` INT8 + Hybrid Parallel LoopD (`7.85 GB` VRAM)** | **0.99996 weight cosine vs BF16** (`98.44%` top-1); **`TurboAR 27.84 tok/s`** → **`Hybrid LoopD 30.66 tok/s`** overall (**6.26× vs Phase 12A**), **Code Editing `33.79–34.66 tok/s` (`1.23–1.26×` vs TurboAR, `100.00%` exact parity)**, **Coding `33.95 tok/s` (`1.16×` vs TurboAR)**. |
+| **Phase 16** | **True `C:` Samsung 980 PRO NVMe (`FILE_FLAG_NO_BUFFERING`, `2.38 GB` VRAM)** | Discovered `D:` was a `43.8 MiB/s` SATA HDD; moving INT4 experts to real `C:` NVMe (`6,333 MiB/s`, ZERO RAM mirror) jumped speed **`0.34 → 9.94 tok/s` (`29.23×`)** at **`2.38 GB` Peak VRAM** (`c=320`, `100.0%` parity). |
+| **Phase 17** | **6.9B Local 2-Loop Recurrent `OLMoE-R2` on `C:` NVMe** | Layers 4–11 weight-tied 2-loop recurrence (`24` logical layers, `KV[layer, loop]`): **PPL `21.28 → 17.62 (Loop2 OFF) → 14.44 (Loop2 ON)` (-18.0% strictly from Loop 2!)**, **Cross-Loop Expert Overlap `87.75%`**. |
+| **Phase 18–19** | **ALL 3 PILLARS ACTIVE: 6.9B `TravAI-OLMoE-R2D` + Backbone Sleep on `C:` NVMe** | **`2.36 GB` Peak VRAM** (`c=320`), `FILE_FLAG_NO_BUFFERING` NVMe + 2-Loop + Native Block Diffusion (`B=4`) + Real 6.9B Backbone Sleep: **`gate_passed=True`**, **Wake New PPL `2,847 → 126.5` (`22.5×↓`)**, **Base PPL `10.28 → 10.14` (0 forgetting)**, **`Distinct-2 = 0.919`**, **`90.23%` cross-loop overlap**, `5.24 tok/s`. |
 
 ---
 

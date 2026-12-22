@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TravAI — 3-Pillar AI Architecture Empirical Dashboard (Phase 0–15B)</title>
+  <title>TravAI — 3-Pillar AI Architecture Empirical Dashboard (Phase 0–19)</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -298,7 +298,7 @@
     <header>
       <div>
         <h1>TravAI — 3-Pillar AI Architecture Empirical Dashboard</h1>
-        <div class="sub">Sleep Consolidation × Tiered MoE × LoopD / TurboOLMoE (Phase 0–15B 실측 결과 · 4.9 → 34.7 tok/s)</div>
+        <div class="sub">Sleep Consolidation × C: NVMe Tiered MoE × Looped Block Diffusion R2D (Phase 0–19 실측 결과)</div>
       </div>
       <div class="hw-pills">
         <span class="pill">GPU: <strong>RTX 3080 Ti (12GB)</strong></span>
@@ -319,6 +319,7 @@
       <button class="tab-btn" data-tab="p8">Phase 8B: RAG vs Sleep Router</button>
       <button class="tab-btn" data-tab="p9">Phase 9: LoopD 무손실 가속</button>
       <button class="tab-btn" data-tab="p15">Phase 14–15B: 6.9B 실측 34.7 tok/s</button>
+      <button class="tab-btn" data-tab="p19">Phase 16–19: 3대 축 C: NVMe (2.36 GB)</button>
     </div>
 
     <!-- PHASE 4 -->
@@ -709,6 +710,44 @@
         <div class="bar-list" id="p15-bars"></div>
         <div class="callout" style="border-left-color:var(--green);background:rgba(52,211,153,0.08)">
           <strong>야간 집중 최적화 성과:</strong> 순수 PyTorch INT4 역양자화 병목(86–91%)을 <strong>INT8 L2 단일 GPU 경로(`TurboOLMoE`, 7.85 GB VRAM)</strong>로 제거해 기준 AR 속도를 <code>4.90 → 27.84 tok/s (5.68×)</code>로 끌어올렸고, 그 위에 26 MB VRAM 상주 <strong>Hybrid Parallel LoopD</strong>를 얹어 <strong>전체 `30.66 tok/s` (+10%), 코딩 `33.95 tok/s` (+16%), 코드 편집 `33.79–34.66 tok/s` (+23~26%, 100.00% 무손실 일치)</strong>를 달성했습니다!
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 16-19: 3-PILLAR C: NVME R2D -->
+    <section class="panel" id="tab-p19">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">진짜 C: NVMe vs D: HDD 도약</div>
+          <div class="kpi-val" style="color:var(--green)">0.34 → 9.94 t/s</div>
+          <div class="kpi-delta">29.23× 도약 · FILE_FLAG_NO_BUFFERING · 6,333 MiB/s</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">6.9B 추론 Peak VRAM (c=320)</div>
+          <div class="kpi-val" style="color:var(--cyan)">2.36 GB</div>
+          <div class="kpi-delta">원본 13.8 GB 대비 -83% · RAM 미러 0 · 31.25% 캐시</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Loop 2 재귀 기여 &amp; 전문가 재사용</div>
+          <div class="kpi-val" style="color:var(--blue)">-18.0% / 90.2%</div>
+          <div class="kpi-delta">PPL 17.62 → 14.44 · Cross-Loop 재사용률 87.8~90.2%</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">6.9B 본체 Sleep (Gate 통과)</div>
+          <div class="kpi-val" style="color:var(--purple)">New PPL 22.5×↓</div>
+          <div class="kpi-delta">2847 → 126.5 · Base 10.28→10.14 · Distinct-2 0.919</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Phase 16–19: 3대 축 전부 유지 — 6.9B TravAI-OLMoE-R2D on C: Samsung 980 PRO NVMe (2.36 GB VRAM)</h2>
+            <div class="card-note">All-VRAM 회귀 없음 · 1,024 INT4 전문가 C: NVMe 직접 읽기 + 24-Logical-Layer 2-Loop + Native Block Diffusion + 본체 Sleep</div>
+          </div>
+        </div>
+        <div class="bar-list" id="p19-bars"></div>
+        <div class="callout" style="border-left-color:var(--cyan);background:rgba(34,211,238,0.08)">
+          <strong>정직한 현황 요약:</strong> <strong>D:가 SATA HDD(43.8 MiB/s)였음을 규명</strong>하고 실제 <strong>C: Samsung 980 PRO NVMe(6,333 MiB/s)</strong>로 복구해 단 <strong>2.36 GB VRAM</strong>만으로 6.9B 모델 <code>9.94 tok/s</code>(AR) 및 3대 축 동시 활성(<code>R2D + 6.9B 본체 Sleep</code>, <code>Wake PPL 22.5×↓</code>, <code>Distinct-2 0.919</code>, <code>5.24 tok/s</code>)을 최초 실증했습니다. 다음 과제는 Fused W4A16 커널 + Stage B 라우터 압축 강화로 <code>R2D</code> 속도를 <code>AR(9.94 t/s)</code> 이상으로 끌어올리는 것입니다.
         </div>
       </div>
     </section>
@@ -1117,6 +1156,24 @@
         </div>`).join("");
     }
 
+    function drawP19() {
+      const rows = [
+        { label: "P12B · D: SATA HDD (44 MiB/s)",    val: 0.34, max: 25, txt: "0.34 t/s · 70.6 ms/exp (HDD 착오)", col: "#fb7185" },
+        { label: "P16 · C: NVMe c=128 (1.78 GB)",    val: 8.24, max: 25, txt: "8.24 t/s (24.2×) · Hit 35.2% · 100% Eq", col: "#fbbf24" },
+        { label: "P16 · C: NVMe c=256 (2.18 GB)",    val: 9.19, max: 25, txt: "9.19 t/s (27.0×) · Hit 48.2% · 100% Eq", col: "#60a5fa" },
+        { label: "P16 · C: NVMe c=320 (2.38 GB)",    val: 9.94, max: 25, txt: "9.94 t/s (29.2×) · Hit 58.5% · 100% Eq", col: "#22d3ee" },
+        { label: "P17 · C: NVMe R2 (Loop2 ON)",      val: 6.62, max: 25, txt: "6.62 t/s · PPL 14.44 (-18%) · Ovlp 88%", col: "#a78bfa" },
+        { label: "P19 · 3-Pillar R2D+Sleep (2.36GB)",val: 5.24, max: 25, txt: "5.24 t/s · NewPPL 22.5×↓ · d2 0.919", col: "#34d399" },
+        { label: "Ref · All-VRAM INT4 (4.37 GB)",    val: 23.96,max: 25, txt: "23.96 t/s (100% 상주 기준선)", col: "#64748b" },
+      ];
+      document.getElementById("p19-bars").innerHTML = rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, (r.val/r.max)*100)}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:270px">${r.txt}</div>
+        </div>`).join("");
+    }
+
     drawPareto();
     renderP4Bars("toks");
     drawP1();
@@ -1128,6 +1185,7 @@
     drawP8();
     drawP9();
     drawP15();
+    drawP19();
   </script>
 </body>
 </html>
