@@ -140,11 +140,15 @@ class Int4ExpertStore(TieredPretrainedExpertStore):
         super().pack_nvme(path, direct=direct)
         self.path = Path(path)
 
-    def configure(self, capacity, policy, device, *, prefetch=0, record=False):
+    def configure(self, capacity, policy, device, *, prefetch=0, record=False,
+                  confidence_threshold: float = 0.0):
         if prefetch < 0 or prefetch > self.experts:
             raise ValueError("Invalid prefetch width")
+        if not 0.0 <= confidence_threshold <= 1.0:
+            raise ValueError("confidence_threshold must be in [0, 1]")
         super().configure(capacity, policy, device)
         self.prefetch = prefetch
+        self.confidence_threshold = confidence_threshold
         self.recording = RoutingTrace(self.count // self.experts, self.experts) if record else None
         self.transitions = []
         self._batch = {}
@@ -168,6 +172,7 @@ class Int4ExpertStore(TieredPretrainedExpertStore):
     def _reset_metrics(self):
         super()._reset_metrics()
         self.prefetch_issued = self.prefetch_hits = self.prefetch_ready_hits = 0
+        self.prefetch_skipped_low_conf = 0
 
     @property
     def prefetch_precision(self):
@@ -350,14 +355,24 @@ class Int4ExpertStore(TieredPretrainedExpertStore):
         self._predicted.clear()
         if not self.prefetch or layer >= len(self.transitions):
             return
-        scores, ranking = self.transitions[layer][active].sum(0).sort(descending=True, stable=True)
+        probabilities = self.transitions[layer][active]
+        scores, ranking = probabilities.sum(0).sort(descending=True, stable=True)
+        # Keep Phase 12B's ranking, but a sum of weak transitions isn't a
+        # conditional probability. Compare in tensor dtype at the boundary.
+        eligible = ((probabilities >= self.confidence_threshold).any(0).tolist()
+                    if self.confidence_threshold else None)
+        budget = min(self.prefetch, self.capacity - len(self._reserved))
         for score, expert in zip(scores.tolist(), ranking.tolist()):
-            if len(self._reserved) >= self.capacity or len(self._predicted) >= self.prefetch:
-                break
-            if score <= 0:
+            if budget <= 0 or score <= 0:
                 break
             key = offset + self.experts + expert
             if key not in self.resident:
+                # Gate the first m nonresident candidates as encountered. No backfill
+                # so each skip represents one suppressed transfer opportunity.
+                budget -= 1
+                if eligible is not None and not eligible[expert]:
+                    self.prefetch_skipped_low_conf += 1
+                    continue
                 self._insert(key, self.wake_io)
                 self._predicted.add(key)
                 self._reserved.add(key)
