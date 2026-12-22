@@ -131,6 +131,10 @@ class NVMeExpertStore:
         """Drop all resident entries and their eviction history, retaining statistics."""
         self._cache.clear()
 
+    def cached_experts_for_layer(self, layer_idx: int) -> frozenset[int]:
+        """Snapshot resident expert IDs without fetching or changing eviction order."""
+        return frozenset(expert for layer, expert in self._cache if layer == layer_idx)
+
     def reset_stats(self) -> None:
         """Start a new measurement interval without flushing warm entries."""
         self.hit_count = self.hit_bytes = self.miss_count = self.evictions = 0
