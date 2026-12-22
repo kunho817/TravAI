@@ -1,0 +1,887 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "pretrain": {
+    "ar": {
+      "steps": 200,
+      "initial_ce": 6.4281,
+      "final_ce": 0.0008,
+      "train_sec": 24.35
+    },
+    "dloop": {
+      "steps": 200,
+      "initial_ce": 6.4221,
+      "final_ce": 0.0014,
+      "train_sec": 21.62
+    }
+  },
+  "sleep": {
+    "ar": {
+      "sleep_sec": 21.26,
+      "adapter_params": 212992,
+      "adapter_bytes": 851968,
+      "hot_per_layer": 6,
+      "total_hot_budget": 24,
+      "final_ce": 0.0051,
+      "final_io_loss": 0.0043,
+      "post_base_em": 1.0,
+      "gate_passed": true
+    },
+    "dloop": {
+      "sleep_sec": 23.41,
+      "adapter_params": 114688,
+      "adapter_bytes": 458752,
+      "hot_per_layer": 10,
+      "total_hot_budget": 20,
+      "final_ce": 0.0208,
+      "final_io_loss": 0.0067,
+      "post_base_em": 1.0,
+      "gate_passed": true
+    }
+  },
+  "experiments": {
+    "A": {
+      "base_val": {
+        "name": "A_AR_VRAM_NoSleep__base_val",
+        "config": {
+          "exp": "A",
+          "sleep": false,
+          "ssd": false,
+          "dloop": false,
+          "split": "base_val"
+        },
+        "elapsed_ms": 3707.5389,
+        "ttft_ms": 136.06769999751123,
+        "median_token_ms": 4.2371999988972675,
+        "p95_token_ms": 7.59945499812602,
+        "tokens_per_sec": 210.43009939481675,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 538.81591796875,
+        "peak_ram_mb": 6009.83203125,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.95,
+          "mean_step_overlap_rate": 0.0373
+        }
+      },
+      "wake_new_high": {
+        "name": "A_AR_VRAM_NoSleep__wake_new_high",
+        "config": {
+          "exp": "A",
+          "sleep": false,
+          "ssd": false,
+          "dloop": false,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 3617.5039,
+        "ttft_ms": 8.562399998481851,
+        "median_token_ms": 4.2592999980115565,
+        "p95_token_ms": 7.632604998798342,
+        "tokens_per_sec": 215.84390978154147,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 538.81591796875,
+        "peak_ram_mb": 6009.86328125,
+        "store_stats": {},
+        "accuracy": 0.0,
+        "extra": {
+          "token_acc": 0.3125,
+          "mean_unique_experts_per_step": 10.05,
+          "mean_step_overlap_rate": 0.0418
+        }
+      },
+      "holdout_novel": {
+        "name": "A_AR_VRAM_NoSleep__holdout_novel",
+        "config": {
+          "exp": "A",
+          "sleep": false,
+          "ssd": false,
+          "dloop": false,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 3588.2978,
+        "ttft_ms": 8.508399998390814,
+        "median_token_ms": 4.236299997501192,
+        "p95_token_ms": 7.639274999564804,
+        "tokens_per_sec": 217.52675982542053,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 538.81591796875,
+        "peak_ram_mb": 6009.87109375,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.99,
+          "mean_step_overlap_rate": 0.0416
+        }
+      }
+    },
+    "C": {
+      "base_val": {
+        "name": "C_AR_NVMe_NoSleep__base_val",
+        "config": {
+          "exp": "C",
+          "sleep": false,
+          "ssd": true,
+          "dloop": false,
+          "split": "base_val"
+        },
+        "elapsed_ms": 9159.1441,
+        "ttft_ms": 206.7270000006829,
+        "median_token_ms": 8.83955000062997,
+        "p95_token_ms": 32.44694000131858,
+        "tokens_per_sec": 84.51577003174016,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 31495509.333333332,
+        "nvme_mb_total": 23068.0,
+        "cache_hit_rate": 0.24545335601203716,
+        "byte_hit_rate": 0.24545335601203716,
+        "peak_vram_mb": 155.69091796875,
+        "peak_ram_mb": 4908.6015625,
+        "store_stats": {
+          "hits": 1876,
+          "misses": 5767,
+          "hit_rate": 0.24545335601203716,
+          "byte_hit_rate": 0.24545335601203716,
+          "nvme_bytes_read": 24188551168,
+          "nvme_io_ms": 3635.909899999994,
+          "evictions": 5735,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 536870912
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.95,
+          "mean_step_overlap_rate": 0.0373
+        }
+      },
+      "wake_new_high": {
+        "name": "C_AR_NVMe_NoSleep__wake_new_high",
+        "config": {
+          "exp": "C",
+          "sleep": false,
+          "ssd": true,
+          "dloop": false,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 8100.6896,
+        "ttft_ms": 43.02810000081081,
+        "median_token_ms": 8.609050000814022,
+        "p95_token_ms": 31.614650000847174,
+        "tokens_per_sec": 95.64389625500326,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 31653888.0,
+        "nvme_mb_total": 23184.0,
+        "cache_hit_rate": 0.2494172494172494,
+        "byte_hit_rate": 0.2494172494172494,
+        "peak_vram_mb": 155.69091796875,
+        "peak_ram_mb": 4910.47265625,
+        "store_stats": {
+          "hits": 1926,
+          "misses": 5796,
+          "hit_rate": 0.2494172494172494,
+          "byte_hit_rate": 0.2494172494172494,
+          "nvme_bytes_read": 24310185984,
+          "nvme_io_ms": 3083.3011999999926,
+          "evictions": 5764,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 536870912
+        },
+        "accuracy": 0.0,
+        "extra": {
+          "token_acc": 0.3125,
+          "mean_unique_experts_per_step": 10.05,
+          "mean_step_overlap_rate": 0.0418
+        }
+      },
+      "holdout_novel": {
+        "name": "C_AR_NVMe_NoSleep__holdout_novel",
+        "config": {
+          "exp": "C",
+          "sleep": false,
+          "ssd": true,
+          "dloop": false,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 9405.2412,
+        "ttft_ms": 55.879399998957524,
+        "median_token_ms": 9.27389999924344,
+        "p95_token_ms": 34.59569000151532,
+        "tokens_per_sec": 82.29864487269887,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 31397205.333333332,
+        "nvme_mb_total": 22996.0,
+        "cache_hit_rate": 0.2509446254071661,
+        "byte_hit_rate": 0.2509446254071661,
+        "peak_vram_mb": 155.69091796875,
+        "peak_ram_mb": 4910.50390625,
+        "store_stats": {
+          "hits": 1926,
+          "misses": 5749,
+          "hit_rate": 0.2509446254071661,
+          "byte_hit_rate": 0.2509446254071661,
+          "nvme_bytes_read": 24113053696,
+          "nvme_io_ms": 3664.8739000000073,
+          "evictions": 5717,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 536870912
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.99,
+          "mean_step_overlap_rate": 0.0416
+        }
+      }
+    },
+    "D": {
+      "base_val": {
+        "name": "D_dLoop_VRAM_NoSleep__base_val",
+        "config": {
+          "exp": "D",
+          "sleep": false,
+          "ssd": false,
+          "dloop": true,
+          "split": "base_val"
+        },
+        "elapsed_ms": 2097.0694,
+        "ttft_ms": 2.244512500055862,
+        "median_token_ms": 2.073212500022237,
+        "p95_token_ms": 3.8836812498175277,
+        "tokens_per_sec": 372.9822171956574,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 277.806640625,
+        "peak_ram_mb": 5508.5234375,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 54.25,
+          "mean_step_overlap_rate": 0.89
+        }
+      },
+      "wake_new_high": {
+        "name": "D_dLoop_VRAM_NoSleep__wake_new_high",
+        "config": {
+          "exp": "D",
+          "sleep": false,
+          "ssd": false,
+          "dloop": true,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 2796.344,
+        "ttft_ms": 3.6295249999511725,
+        "median_token_ms": 3.638728124769841,
+        "p95_token_ms": 3.990537499930724,
+        "tokens_per_sec": 279.30427342125296,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 277.806640625,
+        "peak_ram_mb": 5508.53125,
+        "store_stats": {},
+        "accuracy": 0.0,
+        "extra": {
+          "token_acc": 0.25,
+          "mean_unique_experts_per_step": 55.28,
+          "mean_step_overlap_rate": 0.8942
+        }
+      },
+      "holdout_novel": {
+        "name": "D_dLoop_VRAM_NoSleep__holdout_novel",
+        "config": {
+          "exp": "D",
+          "sleep": false,
+          "ssd": false,
+          "dloop": true,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 1635.3403,
+        "ttft_ms": 3.7005812498591695,
+        "median_token_ms": 1.676203124929998,
+        "p95_token_ms": 3.7197874999037595,
+        "tokens_per_sec": 480.3636653214391,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 277.806640625,
+        "peak_ram_mb": 5508.53125,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 54.01,
+          "mean_step_overlap_rate": 0.8806
+        }
+      }
+    },
+    "G": {
+      "base_val": {
+        "name": "G_dLoop_NVMe_NoSleep__base_val",
+        "config": {
+          "exp": "G",
+          "sleep": false,
+          "ssd": true,
+          "dloop": true,
+          "split": "base_val"
+        },
+        "elapsed_ms": 7726.0851,
+        "ttft_ms": 26.564975000155755,
+        "median_token_ms": 9.458559375161713,
+        "p95_token_ms": 11.80816249984673,
+        "tokens_per_sec": 99.88643120874708,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 47191381.333333336,
+        "nvme_mb_total": 34564.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 149.806640625,
+        "peak_ram_mb": 4927.8671875,
+        "store_stats": {
+          "hits": 0,
+          "misses": 8641,
+          "hit_rate": 0.0,
+          "byte_hit_rate": 0.0,
+          "nvme_bytes_read": 36242980864,
+          "nvme_io_ms": 4496.36760000003,
+          "evictions": 8609,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 268435456
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 54.25,
+          "mean_step_overlap_rate": 0.89
+        }
+      },
+      "wake_new_high": {
+        "name": "G_dLoop_NVMe_NoSleep__wake_new_high",
+        "config": {
+          "exp": "G",
+          "sleep": false,
+          "ssd": true,
+          "dloop": true,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 7404.3032,
+        "ttft_ms": 12.002712500134294,
+        "median_token_ms": 9.278231250164026,
+        "p95_token_ms": 11.522987500029558,
+        "tokens_per_sec": 104.2510241950312,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 47251456.0,
+        "nvme_mb_total": 34608.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 149.806640625,
+        "peak_ram_mb": 4927.8828125,
+        "store_stats": {
+          "hits": 0,
+          "misses": 8652,
+          "hit_rate": 0.0,
+          "byte_hit_rate": 0.0,
+          "nvme_bytes_read": 36289118208,
+          "nvme_io_ms": 4236.376999999997,
+          "evictions": 8620,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 268435456
+        },
+        "accuracy": 0.0,
+        "extra": {
+          "token_acc": 0.25,
+          "mean_unique_experts_per_step": 55.28,
+          "mean_step_overlap_rate": 0.8942
+        }
+      },
+      "holdout_novel": {
+        "name": "G_dLoop_NVMe_NoSleep__holdout_novel",
+        "config": {
+          "exp": "G",
+          "sleep": false,
+          "ssd": true,
+          "dloop": true,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 7473.8718,
+        "ttft_ms": 9.947374999910608,
+        "median_token_ms": 9.624840624951503,
+        "p95_token_ms": 10.955043749845572,
+        "tokens_per_sec": 103.28142433169127,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 47038464.0,
+        "nvme_mb_total": 34452.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 149.806640625,
+        "peak_ram_mb": 4927.8828125,
+        "store_stats": {
+          "hits": 0,
+          "misses": 8613,
+          "hit_rate": 0.0,
+          "byte_hit_rate": 0.0,
+          "nvme_bytes_read": 36125540352,
+          "nvme_io_ms": 4350.650700000003,
+          "evictions": 8581,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 268435456
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 54.01,
+          "mean_step_overlap_rate": 0.8806
+        }
+      }
+    },
+    "B": {
+      "base_val": {
+        "name": "B_AR_VRAM_Sleep__base_val",
+        "config": {
+          "exp": "B",
+          "sleep": true,
+          "ssd": false,
+          "dloop": false,
+          "split": "base_val"
+        },
+        "elapsed_ms": 4444.3601,
+        "ttft_ms": 21.456800001033116,
+        "median_token_ms": 5.382949999329867,
+        "p95_token_ms": 8.06838500102458,
+        "tokens_per_sec": 175.18681346831394,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 539.22216796875,
+        "peak_ram_mb": 7826.98828125,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.44,
+          "mean_step_overlap_rate": 0.131
+        }
+      },
+      "wake_new_high": {
+        "name": "B_AR_VRAM_Sleep__wake_new_high",
+        "config": {
+          "exp": "B",
+          "sleep": true,
+          "ssd": false,
+          "dloop": false,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 4409.9409,
+        "ttft_ms": 9.397800000442658,
+        "median_token_ms": 5.384999998568674,
+        "p95_token_ms": 7.870470001034846,
+        "tokens_per_sec": 176.5656910951028,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 539.22216796875,
+        "peak_ram_mb": 7689.59765625,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.31,
+          "mean_step_overlap_rate": 0.1481
+        }
+      },
+      "holdout_novel": {
+        "name": "B_AR_VRAM_Sleep__holdout_novel",
+        "config": {
+          "exp": "B",
+          "sleep": true,
+          "ssd": false,
+          "dloop": false,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 4407.3724,
+        "ttft_ms": 9.301099998992868,
+        "median_token_ms": 5.371499999455409,
+        "p95_token_ms": 8.005040000170993,
+        "tokens_per_sec": 176.66535041680999,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 539.22216796875,
+        "peak_ram_mb": 7689.59765625,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.44,
+          "mean_step_overlap_rate": 0.1425
+        }
+      }
+    },
+    "E": {
+      "base_val": {
+        "name": "E_AR_NVMe_Sleep__base_val",
+        "config": {
+          "exp": "E",
+          "sleep": true,
+          "ssd": true,
+          "dloop": false,
+          "split": "base_val"
+        },
+        "elapsed_ms": 7541.8627,
+        "ttft_ms": 173.45720000230358,
+        "median_token_ms": 7.7846499989391305,
+        "p95_token_ms": 22.138740000809772,
+        "tokens_per_sec": 102.79794042215343,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 16067242.666666666,
+        "nvme_mb_total": 11768.0,
+        "cache_hit_rate": 0.5940389126535118,
+        "byte_hit_rate": 0.5940389126535118,
+        "peak_vram_mb": 156.09716796875,
+        "peak_ram_mb": 6659.03125,
+        "store_stats": {
+          "hits": 4305,
+          "misses": 2942,
+          "hit_rate": 0.5940389126535118,
+          "byte_hit_rate": 0.5940389126535118,
+          "nvme_bytes_read": 12339642368,
+          "nvme_io_ms": 2078.4908000000037,
+          "evictions": 2910,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 536870912
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.44,
+          "mean_step_overlap_rate": 0.131
+        }
+      },
+      "wake_new_high": {
+        "name": "E_AR_NVMe_Sleep__wake_new_high",
+        "config": {
+          "exp": "E",
+          "sleep": true,
+          "ssd": true,
+          "dloop": false,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 6973.9625,
+        "ttft_ms": 44.68569999880856,
+        "median_token_ms": 7.561550000900752,
+        "p95_token_ms": 19.251665001320358,
+        "tokens_per_sec": 111.21642721153482,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 15220736.0,
+        "nvme_mb_total": 11148.0,
+        "cache_hit_rate": 0.6103187919463087,
+        "byte_hit_rate": 0.6103187919463087,
+        "peak_vram_mb": 156.09716796875,
+        "peak_ram_mb": 6659.0703125,
+        "store_stats": {
+          "hits": 4365,
+          "misses": 2787,
+          "hit_rate": 0.6103187919463087,
+          "byte_hit_rate": 0.6103187919463087,
+          "nvme_bytes_read": 11689525248,
+          "nvme_io_ms": 1551.8184000000006,
+          "evictions": 2755,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 536870912
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.31,
+          "mean_step_overlap_rate": 0.1481
+        }
+      },
+      "holdout_novel": {
+        "name": "E_AR_NVMe_Sleep__holdout_novel",
+        "config": {
+          "exp": "E",
+          "sleep": true,
+          "ssd": true,
+          "dloop": false,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 7266.1492,
+        "ttft_ms": 40.89930000191089,
+        "median_token_ms": 7.619699999850127,
+        "p95_token_ms": 21.588435000921887,
+        "tokens_per_sec": 106.71401804734127,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 15024128.0,
+        "nvme_mb_total": 11004.0,
+        "cache_hit_rate": 0.620551724137931,
+        "byte_hit_rate": 0.620551724137931,
+        "peak_vram_mb": 156.09716796875,
+        "peak_ram_mb": 6659.08203125,
+        "store_stats": {
+          "hits": 4499,
+          "misses": 2751,
+          "hit_rate": 0.620551724137931,
+          "byte_hit_rate": 0.620551724137931,
+          "nvme_bytes_read": 11538530304,
+          "nvme_io_ms": 1576.281200000002,
+          "evictions": 2719,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 536870912
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 9.44,
+          "mean_step_overlap_rate": 0.1425
+        }
+      }
+    },
+    "F": {
+      "base_val": {
+        "name": "F_dLoop_VRAM_Sleep__base_val",
+        "config": {
+          "exp": "F",
+          "sleep": true,
+          "ssd": false,
+          "dloop": true,
+          "split": "base_val"
+        },
+        "elapsed_ms": 1403.5158,
+        "ttft_ms": 2.121568750226288,
+        "median_token_ms": 1.6505281248555548,
+        "p95_token_ms": 2.2982687498824816,
+        "tokens_per_sec": 561.1812924686424,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 278.041015625,
+        "peak_ram_mb": 7325.6328125,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 36.9,
+          "mean_step_overlap_rate": 0.8729
+        }
+      },
+      "wake_new_high": {
+        "name": "F_dLoop_VRAM_Sleep__wake_new_high",
+        "config": {
+          "exp": "F",
+          "sleep": true,
+          "ssd": false,
+          "dloop": true,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 1085.8004,
+        "ttft_ms": 1.4822937500866828,
+        "median_token_ms": 1.368490625168306,
+        "p95_token_ms": 1.4610812499995518,
+        "tokens_per_sec": 729.3482617923994,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 278.025390625,
+        "peak_ram_mb": 7325.6328125,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 31.06,
+          "mean_step_overlap_rate": 0.8259
+        }
+      },
+      "holdout_novel": {
+        "name": "F_dLoop_VRAM_Sleep__holdout_novel",
+        "config": {
+          "exp": "F",
+          "sleep": true,
+          "ssd": false,
+          "dloop": true,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 1239.202,
+        "ttft_ms": 1.6008249999686086,
+        "median_token_ms": 1.4697999999953026,
+        "p95_token_ms": 2.1815000000060536,
+        "tokens_per_sec": 637.4437443495509,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 0.0,
+        "nvme_mb_total": 0.0,
+        "cache_hit_rate": 0.0,
+        "byte_hit_rate": 0.0,
+        "peak_vram_mb": 278.025390625,
+        "peak_ram_mb": 7325.6328125,
+        "store_stats": {},
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 36.22,
+          "mean_step_overlap_rate": 0.8761
+        }
+      }
+    },
+    "H": {
+      "base_val": {
+        "name": "H_dLoop_NVMe_Sleep__base_val",
+        "config": {
+          "exp": "H",
+          "sleep": true,
+          "ssd": true,
+          "dloop": true,
+          "split": "base_val"
+        },
+        "elapsed_ms": 3600.2501,
+        "ttft_ms": 19.28013749989077,
+        "median_token_ms": 4.243781249783751,
+        "p95_token_ms": 6.582781250244807,
+        "tokens_per_sec": 215.60953517377985,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 13347498.666666666,
+        "nvme_mb_total": 9776.0,
+        "cache_hit_rate": 0.5667434851976599,
+        "byte_hit_rate": 0.5667434851976599,
+        "peak_vram_mb": 150.041015625,
+        "peak_ram_mb": 6681.7890625,
+        "store_stats": {
+          "hits": 3197,
+          "misses": 2444,
+          "hit_rate": 0.5667434851976599,
+          "byte_hit_rate": 0.5667434851976599,
+          "nvme_bytes_read": 10250878976,
+          "nvme_io_ms": 1539.9062000000015,
+          "evictions": 2412,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 268435456
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 36.9,
+          "mean_step_overlap_rate": 0.8729
+        }
+      },
+      "wake_new_high": {
+        "name": "H_dLoop_NVMe_Sleep__wake_new_high",
+        "config": {
+          "exp": "H",
+          "sleep": true,
+          "ssd": true,
+          "dloop": true,
+          "split": "wake_new_high"
+        },
+        "elapsed_ms": 1801.4141,
+        "ttft_ms": 4.7718124999391875,
+        "median_token_ms": 1.9459999999753563,
+        "p95_token_ms": 4.481612500057963,
+        "tokens_per_sec": 434.8710403499018,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 3915776.0,
+        "nvme_mb_total": 2868.0,
+        "cache_hit_rate": 0.8526510480887793,
+        "byte_hit_rate": 0.8526510480887793,
+        "peak_vram_mb": 150.025390625,
+        "peak_ram_mb": 6681.80859375,
+        "store_stats": {
+          "hits": 4149,
+          "misses": 717,
+          "hit_rate": 0.8526510480887793,
+          "byte_hit_rate": 0.8526510480887793,
+          "nvme_bytes_read": 3007315968,
+          "nvme_io_ms": 402.54150000000016,
+          "evictions": 685,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 268435456
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 31.06,
+          "mean_step_overlap_rate": 0.8259
+        }
+      },
+      "holdout_novel": {
+        "name": "H_dLoop_NVMe_Sleep__holdout_novel",
+        "config": {
+          "exp": "H",
+          "sleep": true,
+          "ssd": true,
+          "dloop": true,
+          "split": "holdout_novel"
+        },
+        "elapsed_ms": 2860.5424,
+        "ttft_ms": 6.475406249819571,
+        "median_token_ms": 3.5933062498543222,
+        "p95_token_ms": 5.32621249976728,
+        "tokens_per_sec": 271.90062145711295,
+        "total_tokens": 768,
+        "nvme_bytes_per_token": 12271616.0,
+        "nvme_mb_total": 8988.0,
+        "cache_hit_rate": 0.5975282106394412,
+        "byte_hit_rate": 0.5975282106394412,
+        "peak_vram_mb": 150.025390625,
+        "peak_ram_mb": 6681.8125,
+        "store_stats": {
+          "hits": 3336,
+          "misses": 2247,
+          "hit_rate": 0.5975282106394412,
+          "byte_hit_rate": 0.5975282106394412,
+          "nvme_bytes_read": 9424601088,
+          "nvme_io_ms": 1161.3342000000023,
+          "evictions": 2215,
+          "vram_cached_experts": 32,
+          "max_vram_experts": 32,
+          "total_store_bytes": 268435456
+        },
+        "accuracy": 1.0,
+        "extra": {
+          "token_acc": 1.0,
+          "mean_unique_experts_per_step": 36.22,
+          "mean_step_overlap_rate": 0.8761
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "zero_copy_ring_pool": true,
+  "coactivation_fit": {
+    "trace_events": 7713,
+    "transition_edges": 4896
+  },
+  "results": {
+    "1_Sync_Individual_Files": {
+      "name": "1_Sync_Individual_Files",
+      "config": {
+        "use_prefetch": false
+      },
+      "elapsed_ms": 14952.61,
+      "ttft_ms": 400.46799999981886,
+      "median_token_ms": 13.82490000105463,
+      "p95_token_ms": 51.18317500127886,
+      "tokens_per_sec": 51.73677037239478,
+      "total_tokens": 768,
+      "nvme_bytes_per_token": 30452394.666666668,
+      "nvme_mb_total": 22304.0,
+      "cache_hit_rate": 0.2770646959678465,
+      "byte_hit_rate": 0.2770646959678465,
+      "peak_vram_mb": 2243.6484375,
+      "peak_ram_mb": 3668.70703125,
+      "store_stats": {
+        "hits": 2137,
+        "misses": 5576,
+        "hit_rate": 0.2770646959678465,
+        "byte_hit_rate": 0.2770646959678465,
+        "nvme_bytes_read": 23387439104,
+        "nvme_io_ms": 7471.75880000001,
+        "evictions": 5544,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 1.0,
+      "extra": {
+        "prefetch_issued": 0,
+        "prefetch_hits": 0,
+        "prefetch_precision": 0.0,
+        "nvme_io_ms": 7471.75880000001
+      }
+    },
+    "2_Packed_Sync_NoPrefetch": {
+      "name": "2_Packed_Sync_NoPrefetch",
+      "config": {
+        "use_prefetch": false
+      },
+      "elapsed_ms": 12131.4855,
+      "ttft_ms": 73.08420000117621,
+      "median_token_ms": 13.266449999719043,
+      "p95_token_ms": 48.178534999351534,
+      "tokens_per_sec": 63.87662177291354,
+      "total_tokens": 768,
+      "nvme_bytes_per_token": 30452394.666666668,
+      "nvme_mb_total": 22304.0,
+      "cache_hit_rate": 0.2770646959678465,
+      "byte_hit_rate": 0.2770646959678465,
+      "peak_vram_mb": 2247.640625,
+      "peak_ram_mb": 4601.16796875,
+      "store_stats": {
+        "hits": 2137,
+        "misses": 5576,
+        "hit_rate": 0.2770646959678465,
+        "byte_hit_rate": 0.2770646959678465,
+        "prefetch_issued": 0,
+        "prefetch_hits": 0,
+        "prefetch_precision": 0.0,
+        "nvme_bytes_read": 23387439104,
+        "nvme_io_ms": 5160.4,
+        "evictions": 5544,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "inflight_experts": 0,
+        "max_inflight_experts": 0,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 1.0,
+      "extra": {
+        "prefetch_issued": 0,
+        "prefetch_hits": 0,
+        "prefetch_precision": 0.0,
+        "nvme_io_ms": 5160.4
+      }
+    },
+    "3_Packed_Async_Prefetch": {
+      "name": "3_Packed_Async_Prefetch",
+      "config": {
+        "use_prefetch": true
+      },
+      "elapsed_ms": 11245.8586,
+      "ttft_ms": 56.16300000110641,
+      "median_token_ms": 12.382599999909871,
+      "p95_token_ms": 43.0182150004839,
+      "tokens_per_sec": 68.94111483566415,
+      "total_tokens": 768,
+      "nvme_bytes_per_token": 31664810.666666668,
+      "nvme_mb_total": 23192.0,
+      "cache_hit_rate": 0.4711525995073253,
+      "byte_hit_rate": 0.2770646959678465,
+      "peak_vram_mb": 2311.5986328125,
+      "peak_ram_mb": 4690.88671875,
+      "store_stats": {
+        "hits": 3634,
+        "misses": 4079,
+        "hit_rate": 0.4711525995073253,
+        "byte_hit_rate": 0.2770646959678465,
+        "prefetch_issued": 1719,
+        "prefetch_hits": 1497,
+        "prefetch_precision": 0.8708551483420593,
+        "nvme_bytes_read": 24318574592,
+        "nvme_io_ms": 6350.67,
+        "evictions": 5544,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "inflight_experts": 12,
+        "max_inflight_experts": 16,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 1.0,
+      "extra": {
+        "prefetch_issued": 1719,
+        "prefetch_hits": 1497,
+        "prefetch_precision": 0.8709,
+        "nvme_io_ms": 6350.67
+      }
+    },
+    "4_SleepRouter_AsyncPrefetch": {
+      "name": "4_SleepRouter_AsyncPrefetch",
+      "config": {
+        "use_prefetch": true
+      },
+      "elapsed_ms": 9304.9688,
+      "ttft_ms": 62.38860000303248,
+      "median_token_ms": 10.659350000423728,
+      "p95_token_ms": 21.392650000962014,
+      "tokens_per_sec": 83.61096601328909,
+      "total_tokens": 768,
+      "nvme_bytes_per_token": 10818901.333333334,
+      "nvme_mb_total": 7924.0,
+      "cache_hit_rate": 0.7900661319825524,
+      "byte_hit_rate": 0.7250598001969889,
+      "peak_vram_mb": 2315.36181640625,
+      "peak_ram_mb": 5752.16015625,
+      "store_stats": {
+        "hits": 5615,
+        "misses": 1492,
+        "hit_rate": 0.7900661319825524,
+        "byte_hit_rate": 0.7250598001969889,
+        "prefetch_issued": 489,
+        "prefetch_hits": 462,
+        "prefetch_precision": 0.9447852760736196,
+        "nvme_bytes_read": 8308916224,
+        "nvme_io_ms": 2036.66,
+        "evictions": 1922,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "inflight_experts": 12,
+        "max_inflight_experts": 16,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 1.0,
+      "extra": {
+        "prefetch_issued": 489,
+        "prefetch_hits": 462,
+        "prefetch_precision": 0.9448,
+        "nvme_io_ms": 2036.66
+      }
+    }
+  }
+}

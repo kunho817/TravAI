@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravAI — 3-Pillar AI Architecture Empirical Dashboard (Phase 0–9)</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg2: #121826;
+      --bg3: #1b2336;
+      --bd: #27324a;
+      --fg: #eef2ff;
+      --fg2: #9aa7c2;
+      --fg3: #64748b;
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #a78bfa;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--bd);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--fg2);
+      font-size: 12.5px;
+      margin-top: 4px;
+    }
+    .hw-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      color: var(--fg2);
+      font-size: 11.5px;
+      font-family: var(--mono);
+    }
+    .pill strong { color: var(--fg); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--bg2);
+      color: var(--fg2);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: var(--blue); }
+    .tab-btn.active {
+      background: rgba(96, 165, 250, 0.16);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* KPI Hero Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi.highlight {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.09), var(--bg2));
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--fg2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-delta {
+      font-size: 12px;
+      color: var(--green);
+      font-family: var(--mono);
+    }
+    .kpi-delta.warn { color: var(--amber); }
+
+    /* Cards & Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .card-note {
+      font-size: 11.5px;
+      color: var(--fg2);
+    }
+    .metric-switch {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .m-btn {
+      background: var(--bg3);
+      color: var(--fg2);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .m-btn.active {
+      background: var(--blue);
+      color: #09111f;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    svg { width: 100%; height: auto; display: block; }
+
+    /* Bar rows */
+    .bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 86px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .bar-label {
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--bg3);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.35s ease;
+    }
+    .bar-val {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--fg2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: right;
+      border-bottom: 1px solid var(--bd);
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th {
+      color: var(--fg2);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--bg3);
+    }
+    tr.row-h {
+      background: rgba(52, 211, 153, 0.11);
+      font-weight: 600;
+    }
+    tr.row-g {
+      background: rgba(251, 113, 133, 0.09);
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .tag-ok { background: rgba(52, 211, 153, 0.18); color: var(--green); }
+    .tag-err { background: rgba(251, 113, 133, 0.18); color: var(--rose); }
+    .tag-info { background: rgba(96, 165, 250, 0.18); color: var(--blue); }
+
+    /* Callout */
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(96, 165, 250, 0.08);
+      border-left: 3px solid var(--blue);
+      color: var(--fg2);
+      font-size: 12.5px;
+    }
+    .callout strong { color: var(--fg); }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(11, 15, 25, 0.95);
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--fg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 50;
+      max-width: 260px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>TravAI — 3-Pillar AI Architecture Empirical Dashboard</h1>
+        <div class="sub">Sleep Consolidation × NVMe Tiered MoE × Looped Block Diffusion / LoopD (Phase 0–9 실측 결과)</div>
+      </div>
+      <div class="hw-pills">
+        <span class="pill">GPU: <strong>RTX 3080 Ti (12GB)</strong></span>
+        <span class="pill">SSD: <strong>Samsung 980 PRO NVMe</strong></span>
+        <span class="pill">Model: <strong>273M MoE (128/64 exp)</strong></span>
+        <span class="pill">Cache: <strong>c=32 slots</strong></span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="p4">Phase 4: 2³=8 통합 시너지 (A–H)</button>
+      <button class="tab-btn" data-tab="p1">Phase 1: NVMe 캐시 스윕</button>
+      <button class="tab-btn" data-tab="p2">Phase 2: Sleep &amp; I/O Router</button>
+      <button class="tab-btn" data-tab="p3">Phase 3: Expert Explosion &amp; dLoop</button>
+      <button class="tab-btn" data-tab="p5">Phase 5: 실제 자연어 (BPE 4096)</button>
+      <button class="tab-btn" data-tab="p6">Phase 6: 10사이클 장기 안정성</button>
+      <button class="tab-btn" data-tab="p7">Phase 7: Async Prefetch</button>
+      <button class="tab-btn" data-tab="p8">Phase 8B: RAG vs Sleep Router</button>
+      <button class="tab-btn" data-tab="p9">Phase 9: LoopD 무손실 가속</button>
+    </div>
+
+    <!-- PHASE 4 -->
+    <section class="panel active" id="tab-p4">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">G → H 캐시 상전이 (Hit%)</div>
+          <div class="kpi-val" style="color:var(--green)">0.0% → 85.3%</div>
+          <div class="kpi-delta">E[U] 55.28 → 31.06 (≤ c=32)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">토큰당 NVMe 읽기 (G → H)</div>
+          <div class="kpi-val" style="color:var(--cyan)">3.73 MiB/tok</div>
+          <div class="kpi-delta">-91.7% (45.06 → 3.73 · 12.1×↓)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">추론 처리량 (H vs A All-VRAM)</div>
+          <div class="kpi-val" style="color:var(--blue)">434.9 tok/s</div>
+          <div class="kpi-delta">G 대비 4.17× · A(VRAM) 대비 2.02×</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">지식 보존 / 획득 / VRAM (H)</div>
+          <div class="kpi-val">100% / 100%</div>
+          <div class="kpi-delta">Peak VRAM 150.0 MiB (-72.2% vs A)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>파레토 프론티어: Peak VRAM vs 처리량 (tok/s)</h2>
+              <div class="card-note">좌측 상단일수록 우수 (저 VRAM + 고처리량) · 점에 마우스를 올려 상세 확인</div>
+            </div>
+          </div>
+          <svg id="svg-pareto" viewBox="0 0 540 310"></svg>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>2³=8 조합별 지표 비교 (A–H)</h2>
+              <div class="card-note">G(Thrashing)와 H(3축 통합)의 극적 반전 확인</div>
+            </div>
+            <div class="metric-switch" id="p4-metric-btns">
+              <button class="m-btn active" data-m="toks">tok/s</button>
+              <button class="m-btn" data-m="nvme">NVMe MiB/tok</button>
+              <button class="m-btn" data-m="hit">Cache Hit%</button>
+              <button class="m-btn" data-m="p95">P95 ms</button>
+            </div>
+          </div>
+          <div class="bar-list" id="p4-bars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Phase 4 전체 2³=8 요인 실측표 (`wake_new_high` · NVMe c=32 LRU)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exp</th><th>구성 (Sleep / SSD / dLoop)</th><th>Base EM</th><th>New EM</th><th>Hold EM</th>
+                <th>E[U]</th><th>Overlap</th><th>Hit%</th><th>NVMe MiB/tok</th><th>tok/s</th><th>P95 ms</th><th>VRAM</th>
+              </tr>
+            </thead>
+            <tbody id="p4-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section class="panel" id="tab-p1">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>캐시 슬롯(16–128)별 적중률 &amp; 처리량 곡선</h2>
+              <div class="card-note">273M MoE (128 Experts = 512 MiB on NVMe) · High-Reuse vs Low-Reuse</div>
+            </div>
+          </div>
+          <svg id="svg-p1" viewBox="0 0 540 300"></svg>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>c=32 (25% 캐시) LRU vs LFU 정책 효과</h2>
+              <div class="card-note">단순 정책 변경만으로 NVMe 읽기 -29%, 처리량 +31~68%</div>
+            </div>
+          </div>
+          <div class="bar-list" id="p1-bars"></div>
+          <div class="callout">
+            <strong>핵심 발견:</strong> 50% 캐시(c=64/128)에서 Peak VRAM <strong>291 MiB</strong>(기준선의 27.5%)만으로 All-VRAM 기준선 속도의 <strong>83.6%(143.1 tok/s)</strong>를 회복했습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="panel" id="tab-p2">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Wake 1 → Sleep LoRA Only → Sleep LoRA + I/O Router</h2>
+              <div class="card-note">NVMe c=32/128 LRU · 동일 하드웨어 · Peak VRAM ~155 MiB</div>
+            </div>
+          </div>
+          <div class="bar-list" id="p2-bars-nvme"></div>
+          <div class="callout">
+            <strong>시너지 ①+② 입증:</strong> LoRA 단독 수면은 신규 지식은 획득(98.96%)했으나 NVMe 읽기는 50.67 → 46.99 MiB/tok로 미미했습니다. <strong>I/O-Aware Router</strong>를 결합하자 <strong>3.48 MiB/tok (-93.1%)</strong>로 급감하고 속도가 <strong>2.08배(149.9 tok/s)</strong> 상승했습니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>지식 획득 · 보존 · 시간 분리 일반화 (EM%)</h2>
+              <div class="card-note">Rollback Gate 통과 (수면 6.7초 · 망각 0%p)</div>
+            </div>
+          </div>
+          <div class="bar-list" id="p2-bars-acc"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="panel" id="tab-p3">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Expert Explosion (E[U]) vs 캐시 상한 (c=32)</h2>
+              <div class="card-note">빨간 점선(c=32)을 초과하면 높은 Overlap(88–94%)에도 Hit=0% 스래싱 발생</div>
+            </div>
+          </div>
+          <svg id="svg-p3" viewBox="0 0 540 310"></svg>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Weight Tying (LoopedAR) vs Block Diffusion vs dLoop</h2>
+              <div class="card-note">모두 EM 100% · 동일 NVMe c=32 LRU 조건</div>
+            </div>
+          </div>
+          <div class="bar-list" id="p3-bars"></div>
+          <div class="callout">
+            <strong>Phase 3 → Phase 4 연결고리:</strong> <code>dLoop_2L_2Loop</code>(B=16, S=2)은 <code>E[U]=54.9</code>로 캐시(32)를 살짝 넘어 <code>Hit=0%</code>에 묶였으나, Phase 4에서 Sleep I/O-Aware Router로 <code>31.06</code>까지 압축하자 <strong>Hit 85.3% · 434.9 tok/s</strong>로 상전이했습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 5 -->
+    <section class="panel" id="tab-p5">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">AR + Sleep 신규 자연어 적응 (NewPPL)</div>
+          <div class="kpi-val" style="color:var(--green)">8514 → 367</div>
+          <div class="kpi-delta">WikiText-2 PPL 23.2× 개선 · HoldPPL 185.9→182.7</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">AR + Sleep NVMe 읽기량 (C → E)</div>
+          <div class="kpi-val" style="color:var(--cyan)">9.31 MiB/tok</div>
+          <div class="kpi-delta">-71.1% (32.22 → 9.31) · Hit 26.3% → 76.0%</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">AR + Sleep 처리량 (C → E)</div>
+          <div class="kpi-val" style="color:var(--blue)">134.0 tok/s</div>
+          <div class="kpi-delta">+40.3% (VRAM 기준선의 85.5% · VRAM 164 MiB)</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(251,113,133,0.5)">
+          <div class="kpi-label">핵심 경고: From-Scratch dLoop 미수렴</div>
+          <div class="kpi-val" style="color:var(--rose)">PPL 539–911</div>
+          <div class="kpi-delta warn">토큰 붕괴("the the...")로 인한 허수 고속(1059 t/s) 포착</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>실제 자연어 AR 계층화 + Sleep 효과 (A vs C vs E)</h2>
+              <div class="card-note">BPE 4096 · TinyShakespeare Base → WikiText-2 Wake · NVMe c=32 LRU</div>
+            </div>
+          </div>
+          <div class="bar-list" id="p5-bars-ar"></div>
+          <div class="callout">
+            <strong>실제 자연어 실증 성공 (AR 트랙):</strong> 4096 BPE 실제 영문에서도 <strong>Sleep LoRA + I/O-Aware Router</strong>는 망각 없이 신규 도메인 PPL을 <strong>23.2배</strong> 낮추면서 동시에 NVMe 읽기량을 <strong>71.1% 절감</strong>했습니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Phase 5B: AR→Diffusion Warm-Start &amp; λ_io 파레토 스윕</h2>
+              <div class="card-note">AR 사전학습(PPL 110.3) → 43.3토큰 마스크 적응 → 실제 영문 λ_io 파레토 실측 (c=32/64 LRU)</div>
+            </div>
+          </div>
+          <div class="bar-list" id="p5-bars-dloop"></div>
+          <div class="callout" style="border-left-color:var(--cyan);background:rgba(34,211,238,0.08)">
+            <strong>Phase 5B 해결 &amp; 실제 파레토 발견:</strong> Warm-Start로 Base PPL(110.1) 보존 및 <code>NewPPL 22,159 → 750 (-29.5×)</code>, <code>E[U] 63.1 → 17.0</code>, <code>Hit 0% → 99.3%</code>, <code>24.8 → 255.4 tok/s (10.3×)</code> 달성! 동시에 <code>λ=0.0→0.1</code>에서 <code>Base PPL 144.6→241.4</code> 파레토 경계와 소형 모델 greedy 반복 편향도 정직하게 포착했습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 6 -->
+    <section class="panel" id="tab-p6">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">10사이클 기반 지식 보존 (Grounded)</div>
+          <div class="kpi-val" style="color:var(--green)">100.0%</div>
+          <div class="kpi-delta">10/10 Rollback Gate 통과 · 누적 망각 0%</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">10사이클 누적 신규 지식 (Cum EM)</div>
+          <div class="kpi-val" style="color:var(--blue)">82.5%</div>
+          <div class="kpi-delta">C01 62.5% → C10 82.5% (10개 배치 누적)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">도메인 이동(C06) 후 NVMe 재회복</div>
+          <div class="kpi-val" style="color:var(--cyan)">16.7 → 8.8 MiB</div>
+          <div class="kpi-delta">Hit 60.4% → 77.6% 동적 라우터 재편</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(251,113,133,0.5)">
+          <div class="kpi-label">Self-Replay 대조군 (Model Collapse)</div>
+          <div class="kpi-val" style="color:var(--rose)">3.1% / 0.0%</div>
+          <div class="kpi-delta warn">단 1사이클 만에 Base 100%→3.1% 붕괴</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>10사이클 지식 보존 &amp; 누적 획득 (Grounded vs Self-Replay)</h2>
+              <div class="card-note">C06 점선: Regime A(도메인 0–3) → Regime B(도메인 4–7) 급격한 도메인 이동</div>
+            </div>
+          </div>
+          <svg id="svg-p6-acc" viewBox="0 0 540 300"></svg>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>도메인 이동(C06) 시 NVMe 읽기량 &amp; 캐시 적중률 회복</h2>
+              <div class="card-note">Grounded Replay · NVMe c=32/128 LRU · C01 전 36.3 MiB/tok 대비 지속 절감</div>
+            </div>
+          </div>
+          <svg id="svg-p6-nvme" viewBox="0 0 540 300"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 7 -->
+    <section class="panel" id="tab-p7">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">Zero-Copy Ring Pool 단조 가속</div>
+          <div class="kpi-val" style="color:var(--green)">51.7 → 83.6 t/s</div>
+          <div class="kpi-delta">+61.7% 처리량 · Backlog #5 완전 해결 (100% EM)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">P95 토큰 지연시간 단축</div>
+          <div class="kpi-val" style="color:var(--cyan)">51.2 → 21.4 ms</div>
+          <div class="kpi-delta">-58.2% P95 지연 (torch.cuda.Event 비동기 대기)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Prefetch + Sleep 캐시 적중률</div>
+          <div class="kpi-val" style="color:var(--blue)">27.7% → 79.0%</div>
+          <div class="kpi-delta">예측 정밀도 94.5% · NVMe 29.0 → 10.3 MiB/tok (-64.5%)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Phase 7B: Zero-Copy Pinned Ring Pool + Async Prefetch + Sleep Router (c=32/128 LRU)</h2>
+            <div class="card-note">16-슬롯 사전 할당 Pinned Ring + fh.readinto() Zero-Copy + CUDA Event · 4단계 완벽 단조 가속</div>
+          </div>
+        </div>
+        <div class="bar-list" id="p7-bars"></div>
+      </div>
+    </section>
+
+    <!-- PHASE 8 -->
+    <section class="panel" id="tab-p8">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">Hybrid 전체 / 휘발성 정확도</div>
+          <div class="kpi-val" style="color:var(--green)">100% / 100%</div>
+          <div class="kpi-delta">All-Sleep은 휘발성 변경 후 0.0% (전체 84%)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">LoRA 병합 후 추론 속도 역전</div>
+          <div class="kpi-val" style="color:var(--cyan)">5.22s vs 5.56s</div>
+          <div class="kpi-delta">All-RAG 대비 -6.0% 빠름 · max_diff 3.8e-6 (Backlog #6 해결)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">평균 프롬프트 토큰 절감</div>
+          <div class="kpi-val" style="color:var(--blue)">51.0 → 21.0</div>
+          <div class="kpi-delta">-58.8% 컨텍스트 · RAG I/O -67.1% (38.6→12.7 KB)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">수면 학습 비용 절감 (vs All-Sleep)</div>
+          <div class="kpi-val" style="color:var(--purple)">-75.1%</div>
+          <div class="kpi-delta">11,350 ms → 2,822 ms (N*=12.1 선별 승격)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Phase 8B: All-RAG vs All-Sleep vs Hybrid Economic Router (LoRA Merged · 300 혼합 질의)</h2>
+            <div class="card-note">200 안정 고빈도 + 60 일회성 + 40 휘발성(중간 변경) · Rollback Gate 통과 후 Weight Merging 적용</div>
+          </div>
+        </div>
+        <div class="bar-list" id="p8-bars"></div>
+      </div>
+    </section>
+
+    <!-- PHASE 9: LOOPD -->
+    <section class="panel" id="tab-p9">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">AR 대비 무손실 일치율 (Exact)</div>
+          <div class="kpi-val" style="color:var(--green)">100.0%</div>
+          <div class="kpi-delta">Pre/Post-Sleep 모두 AR과 비트 단위 100% 동일 출력</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Post-Sleep LoopD 가속</div>
+          <div class="kpi-val" style="color:var(--cyan)">92.0 tok/s</div>
+          <div class="kpi-delta">Post-Sleep AR(73.1) 대비 +25.9% · Pre-Sleep 대비 14.6×</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Sleep 후 1-Loop 채택률 급등</div>
+          <div class="kpi-val" style="color:var(--blue)">5.8% → 25.6%</div>
+          <div class="kpi-delta">검증당 커밋 1.22 → 1.99 tok/verify (4.4×↑)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">NVMe 절감 &amp; 추가 Draft VRAM</div>
+          <div class="kpi-val" style="color:var(--purple)">-98.5% / 0 MiB</div>
+          <div class="kpi-delta">579.7 → 8.44 MiB/tok (Hit 94.3%) · 단일 모델 165.4 MiB</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Phase 9: LoopD (1-Loop Diffusion 초안 K=4 + 2-Loop Exact AR 검증 · 실제 영문 BPE-4096 · c=32/64 LRU)</h2>
+            <div class="card-note">Sleep 전에는 LoopD가 AR보다 느림(8.0→6.3 t/s) → Sleep+LoRA 병합 후 92.0 t/s로 역전하며 3대 축 시너지 완성</div>
+          </div>
+        </div>
+        <div class="bar-list" id="p9-bars"></div>
+        <div class="callout" style="border-left-color:var(--green);background:rgba(52,211,153,0.08)">
+          <strong>핵심 발견:</strong> 단일 Weight-Tied 모델(추가 Draft 모델 VRAM 0 MiB)에서 Sleep Consolidation은 <strong>New PPL 24.5× 개선(15,405→629)</strong>, <strong>Base PPL 보존(102.8→111.0)</strong>, <strong>E[U] 62.9→28.3(≤32)</strong> 압축, 그리고 <strong>1-Loop 초안 채택률 4.4× 상승</strong>을 동시에 이끌어내어 AR과 100.0% 동일한 출력을 내면서 +25.9% 더 빠르게 생성합니다.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    // Empirical data from D:\d\TravAI\results\phase{0_1,2_sleep,3_looped_diffusion,4_factorial}_report.json
+    const P4 = [
+      { id: "A", slp: false, ssd: false, dlp: false, name: "AR 4L · VRAM", base: 100, newEm: 0, hold: 100, eu: 10.05, ovlp: 4.2, hit: 0, nvme: 0, toks: 215.8, p95: 7.63, vram: 538.8, color: "#64748b" },
+      { id: "B", slp: true,  ssd: false, dlp: false, name: "AR 4L · VRAM · Sleep", base: 100, newEm: 100, hold: 100, eu: 9.31, ovlp: 14.8, hit: 0, nvme: 0, toks: 176.6, p95: 7.87, vram: 539.2, color: "#94a3b8" },
+      { id: "C", slp: false, ssd: true,  dlp: false, name: "AR 4L · NVMe", base: 100, newEm: 0, hold: 100, eu: 10.05, ovlp: 4.2, hit: 24.9, nvme: 30.19, toks: 95.6, p95: 31.61, vram: 155.7, color: "#fbbf24" },
+      { id: "D", slp: false, ssd: false, dlp: true,  name: "dLoop · VRAM", base: 100, newEm: 0, hold: 100, eu: 55.28, ovlp: 89.4, hit: 0, nvme: 0, toks: 279.3, p95: 3.99, vram: 277.8, color: "#a78bfa" },
+      { id: "E", slp: true,  ssd: true,  dlp: false, name: "AR 4L · NVMe · Sleep", base: 100, newEm: 100, hold: 100, eu: 9.31, ovlp: 14.8, hit: 61.0, nvme: 14.52, toks: 111.2, p95: 19.25, vram: 156.1, color: "#60a5fa" },
+      { id: "F", slp: true,  ssd: false, dlp: true,  name: "dLoop · VRAM · Sleep", base: 100, newEm: 100, hold: 100, eu: 31.06, ovlp: 82.6, hit: 0, nvme: 0, toks: 729.3, p95: 1.46, vram: 278.0, color: "#c084fc" },
+      { id: "G", slp: false, ssd: true,  dlp: true,  name: "dLoop · NVMe (Thrash)", base: 100, newEm: 0, hold: 100, eu: 55.28, ovlp: 89.4, hit: 0.0, nvme: 45.06, toks: 104.3, p95: 11.52, vram: 149.8, color: "#fb7185" },
+      { id: "H", slp: true,  ssd: true,  dlp: true,  name: "3-Pillar Integrated", base: 100, newEm: 100, hold: 100, eu: 31.06, ovlp: 82.6, hit: 85.3, nvme: 3.73, toks: 434.9, p95: 4.48, vram: 150.0, color: "#34d399" },
+    ];
+
+    const tip = document.getElementById("tooltip");
+    function showTip(e, html) {
+      tip.innerHTML = html;
+      tip.style.display = "block";
+      tip.style.left = Math.min(window.innerWidth - 270, e.clientX + 14) + "px";
+      tip.style.top = Math.min(window.innerHeight - 130, e.clientY + 14) + "px";
+    }
+    function hideTip() { tip.style.display = "none"; }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 1. Pareto Scatter Plot (Phase 4)
+    function drawPareto() {
+      const svg = document.getElementById("svg-pareto");
+      const W = 540, H = 310, pad = { l: 54, r: 24, t: 20, b: 44 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const maxX = 600, maxY = 800;
+      const sx = (v) => pad.l + (v / maxX) * pw;
+      const sy = (v) => pad.t + ph - (v / maxY) * ph;
+
+      let s = "";
+      // Grid
+      for (let y = 0; y <= 800; y += 200) {
+        const yy = sy(y);
+        s += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#232d42" stroke-dasharray="3,3"/>`;
+        s += `<text x="${pad.l - 8}" y="${yy + 4}" fill="#9aa7c2" font-size="10.5" text-anchor="end">${y}</text>`;
+      }
+      for (let x = 0; x <= 600; x += 150) {
+        const xx = sx(x);
+        s += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${H - pad.b}" stroke="#232d42" stroke-dasharray="3,3"/>`;
+        s += `<text x="${xx}" y="${H - pad.b + 16}" fill="#9aa7c2" font-size="10.5" text-anchor="middle">${x} MiB</text>`;
+      }
+      s += `<text x="${pad.l + pw / 2}" y="${H - 8}" fill="#9aa7c2" font-size="11" text-anchor="middle">Peak VRAM (MiB) ← 낮을수록 우수</text>`;
+      s += `<text x="14" y="${pad.t + ph / 2}" fill="#9aa7c2" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${pad.t + ph / 2})">Throughput (tok/s) ↑</text>`;
+
+      // G -> H arrow
+      const g = P4.find((x) => x.id === "G"), h = P4.find((x) => x.id === "H");
+      s += `<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>`;
+      s += `<line x1="${sx(g.vram)}" y1="${sy(g.toks) - 9}" x2="${sx(h.vram)}" y2="${sy(h.toks) + 12}" stroke="#34d399" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr)"/>`;
+      s += `<text x="${sx(h.vram) + 12}" y="${(sy(g.toks) + sy(h.toks)) / 2}" fill="#34d399" font-size="10.5" font-weight="700">4.17× (상전이)</text>`;
+
+      // Points
+      for (const d of P4) {
+        const cx = sx(d.vram), cy = sy(d.toks);
+        const r = d.id === "H" ? 9 : 6.5;
+        s += `<g class="pt" data-id="${d.id}" style="cursor:pointer">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${d.color}" stroke="#0b0f19" stroke-width="2"/>
+          <text x="${cx + (d.id === "B" ? -14 : 10)}" y="${cy + (d.id === "C" ? 13 : 4)}" fill="${d.id === "H" ? "#34d399" : "#eef2ff"}" font-size="11.5" font-weight="700">${d.id}</text>
+        </g>`;
+      }
+      svg.innerHTML = s;
+      svg.querySelectorAll(".pt").forEach((el) => {
+        const d = P4.find((x) => x.id === el.dataset.id);
+        el.addEventListener("mousemove", (e) => showTip(e, `
+          <strong>${d.id}: ${d.name}</strong><br/>
+          tok/s: <b>${d.toks}</b> · VRAM: <b>${d.vram} MiB</b><br/>
+          NVMe: <b>${d.nvme} MiB/tok</b> · Hit: <b>${d.hit}%</b><br/>
+          Base/New/Hold EM: <b>${d.base}% / ${d.newEm}% / ${d.hold}%</b>
+        `));
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    // 2. Phase 4 Bars
+    function renderP4Bars(metric) {
+      const wrap = document.getElementById("p4-bars");
+      const meta = {
+        toks: { max: 750, fmt: (d) => `${d.toks.toFixed(1)} t/s`, val: (d) => d.toks },
+        nvme: { max: 50,  fmt: (d) => `${d.nvme.toFixed(2)} MiB`, val: (d) => d.nvme },
+        hit:  { max: 100, fmt: (d) => d.ssd ? `${d.hit.toFixed(1)}%` : "VRAM", val: (d) => d.ssd ? d.hit : 0 },
+        p95:  { max: 35,  fmt: (d) => `${d.p95.toFixed(2)} ms`, val: (d) => d.p95 },
+      }[metric];
+      wrap.innerHTML = P4.map((d) => {
+        const pct = Math.min(100, (meta.val(d) / meta.max) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label">${d.id} · ${d.name}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${d.color}"></div></div>
+            <div class="bar-val">${meta.fmt(d)}</div>
+          </div>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("#p4-metric-btns .m-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#p4-metric-btns .m-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderP4Bars(b.dataset.m);
+      });
+    });
+
+    // 3. Phase 4 Table
+    document.getElementById("p4-tbody").innerHTML = P4.map((d) => `
+      <tr class="${d.id === "H" ? "row-h" : d.id === "G" ? "row-g" : ""}">
+        <td><strong>${d.id}</strong></td>
+        <td>${d.slp ? "✓" : "—"} / ${d.ssd ? "✓" : "—"} / ${d.dlp ? "✓" : "—"} · ${d.name}</td>
+        <td>${d.base.toFixed(1)}%</td>
+        <td>${d.newEm > 0 ? `<span class="tag tag-ok">${d.newEm.toFixed(1)}%</span>` : "0.0%"}</td>
+        <td>${d.hold.toFixed(1)}%</td>
+        <td>${d.eu.toFixed(2)}</td>
+        <td>${d.ovlp.toFixed(1)}%</td>
+        <td>${d.ssd ? (d.hit >= 80 ? `<span class="tag tag-ok">${d.hit.toFixed(1)}%</span>` : d.hit === 0 ? `<span class="tag tag-err">0.0%</span>` : `${d.hit.toFixed(1)}%`) : "—"}</td>
+        <td>${d.nvme.toFixed(2)}</td>
+        <td><strong>${d.toks.toFixed(1)}</strong></td>
+        <td>${d.p95.toFixed(2)}</td>
+        <td>${d.vram.toFixed(1)} MiB</td>
+      </tr>`).join("");
+
+    // 4. Phase 1 Sweep SVG & Bars
+    function drawP1() {
+      const svg = document.getElementById("svg-p1");
+      const ptsHigh = [{c:16,hit:14.4,toks:58.0},{c:32,hit:25.7,toks:72.0},{c:64,hit:82.2,toks:143.1},{c:128,hit:96.8,toks:174.3}];
+      const ptsLow  = [{c:16,hit:14.4,toks:74.5},{c:32,hit:23.6,toks:58.6},{c:64,hit:77.2,toks:131.9},{c:128,hit:96.8,toks:178.2}];
+      const W = 540, H = 300, pad = { l: 50, r: 24, t: 22, b: 42 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const xMap = { 16: 0, 32: 0.33, 64: 0.66, 128: 1.0 };
+      const sx = (c) => pad.l + xMap[c] * pw;
+      const sy = (v) => pad.t + ph - (v / 100) * ph;
+      let s = "";
+      for (let y = 0; y <= 100; y += 25) {
+        const yy = sy(y);
+        s += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#232d42" stroke-dasharray="3,3"/>`;
+        s += `<text x="${pad.l - 8}" y="${yy + 4}" fill="#9aa7c2" font-size="10.5" text-anchor="end">${y}%</text>`;
+      }
+      for (const c of [16, 32, 64, 128]) {
+        s += `<text x="${sx(c)}" y="${H - pad.b + 18}" fill="#9aa7c2" font-size="10.5" text-anchor="middle">c=${c} (${Math.round(c/128*100)}%)</text>`;
+      }
+      const line = (arr, col) =>
+        `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${arr.map((p) => `${sx(p.c)},${sy(p.hit)}`).join(" ")}"/>` +
+        arr.map((p) => `<circle cx="${sx(p.c)}" cy="${sy(p.hit)}" r="5" fill="${col}"/><text x="${sx(p.c)}" y="${sy(p.hit) - 9}" fill="${col}" font-size="10.5" text-anchor="middle">${p.hit}%</text>`).join("");
+      s += line(ptsHigh, "#34d399");
+      s += line(ptsLow, "#60a5fa");
+      s += `<text x="${pad.l + 8}" y="14" fill="#34d399" font-size="11">● High-Reuse (Zipf)</text>`;
+      s += `<text x="${pad.l + 150}" y="14" fill="#60a5fa" font-size="11">● Low-Reuse (Uniform)</text>`;
+      svg.innerHTML = s;
+
+      const p1Rows = [
+        { label: "High · LRU c=32", val: 39.47, max: 50, txt: "39.5 MiB/tok · 72 t/s", col: "#fbbf24" },
+        { label: "High · LFU c=32", val: 28.02, max: 50, txt: "28.0 MiB/tok · 94 t/s", col: "#34d399" },
+        { label: "Low  · LRU c=32", val: 40.25, max: 50, txt: "40.3 MiB/tok · 59 t/s", col: "#fb7185" },
+        { label: "Low  · LFU c=32", val: 27.18, max: 50, txt: "27.2 MiB/tok · 98 t/s", col: "#60a5fa" },
+        { label: "High · LRU c=64", val: 9.48,  max: 50, txt: "9.5 MiB/tok · 143 t/s", col: "#22d3ee" },
+      ];
+      document.getElementById("p1-bars").innerHTML = p1Rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:130px">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    // 5. Phase 2 Bars
+    function drawP2() {
+      const nvmeRows = [
+        { label: "Wake 1 Baseline", val: 50.67, max: 55, txt: "50.7 MiB · 72 t/s", col: "#fb7185" },
+        { label: "Sleep LoRA Only", val: 46.99, max: 55, txt: "47.0 MiB · 63 t/s", col: "#fbbf24" },
+        { label: "LoRA + I/O Router", val: 3.48, max: 55, txt: "3.5 MiB · 150 t/s", col: "#34d399" },
+        { label: "LFU + I/O Router",  val: 2.53, max: 55, txt: "2.5 MiB · 138 t/s", col: "#22d3ee" },
+      ];
+      document.getElementById("p2-bars-nvme").innerHTML = nvmeRows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val">${r.txt}</div>
+        </div>`).join("");
+
+      const accRows = [
+        { label: "Wake 1 · Base EM", val: 100.0, txt: "100.0%", col: "#60a5fa" },
+        { label: "Wake 1 · New EM",  val: 0.0,   txt: "0.0%",   col: "#fb7185" },
+        { label: "LoRA Only · Base", val: 97.27, txt: "97.3%",  col: "#fbbf24" },
+        { label: "LoRA Only · New",  val: 98.96, txt: "99.0%",  col: "#a78bfa" },
+        { label: "Full Sleep · Base",val: 100.0, txt: "100.0%", col: "#34d399" },
+        { label: "Full Sleep · New", val: 99.48, txt: "99.5%",  col: "#34d399" },
+        { label: "Full Sleep · Hold",val: 100.0, txt: "100.0%", col: "#22d3ee" },
+      ];
+      document.getElementById("p2-bars-acc").innerHTML = accRows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${r.val}%;background:${r.col}"></div></div>
+          <div class="bar-val">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    // 6. Phase 3 Expert Explosion SVG & Bars
+    function drawP3() {
+      const svg = document.getElementById("svg-p3");
+      const items = [
+        { name: "AR 4L", eu: 10.09, hit: 21.2, col: "#60a5fa" },
+        { name: "LoopedAR", eu: 7.61, hit: 60.5, col: "#22d3ee" },
+        { name: "BlkDiff B16", eu: 94.52, hit: 0.0, col: "#fb7185" },
+        { name: "dLoop B16", eu: 54.91, hit: 0.0, col: "#fbbf24" },
+        { name: "P4: H (Sleep)", eu: 31.06, hit: 85.3, col: "#34d399" },
+      ];
+      const W = 540, H = 310, pad = { l: 46, r: 20, t: 24, b: 50 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const sy = (v) => pad.t + ph - (v / 100) * ph;
+      let s = "";
+      for (let y = 0; y <= 100; y += 20) {
+        const yy = sy(y);
+        s += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#232d42" stroke-dasharray="3,3"/>`;
+        s += `<text x="${pad.l - 8}" y="${yy + 4}" fill="#9aa7c2" font-size="10.5" text-anchor="end">${y}</text>`;
+      }
+      // Cache threshold c=32
+      const y32 = sy(32);
+      s += `<line x1="${pad.l}" y1="${y32}" x2="${W - pad.r}" y2="${y32}" stroke="#fb7185" stroke-width="2" stroke-dasharray="6,4"/>`;
+      s += `<text x="${W - pad.r - 4}" y="${y32 - 6}" fill="#fb7185" font-size="10.5" font-weight="700" text-anchor="end">VRAM Cache Limit (c = 32)</text>`;
+
+      const bw = 54, gap = (pw - bw * items.length) / (items.length + 1);
+      items.forEach((it, i) => {
+        const x = pad.l + gap + i * (bw + gap);
+        const y = sy(it.eu);
+        const h = sy(0) - y;
+        s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${it.col}" opacity="0.88"/>`;
+        s += `<text x="${x + bw/2}" y="${y - 6}" fill="#eef2ff" font-size="11" font-weight="700" text-anchor="middle">${it.eu.toFixed(1)}</text>`;
+        s += `<text x="${x + bw/2}" y="${H - pad.b + 16}" fill="#eef2ff" font-size="10.5" text-anchor="middle">${it.name}</text>`;
+        s += `<text x="${x + bw/2}" y="${H - pad.b + 31}" fill="${it.hit === 0 ? "#fb7185" : "#34d399"}" font-size="10" text-anchor="middle">Hit ${it.hit}%</text>`;
+      });
+      svg.innerHTML = s;
+
+      const p3Rows = [
+        { label: "AR_4L (128 exp)",     val: 31.81, max: 100, txt: "31.8 MiB · 66 t/s", col: "#60a5fa" },
+        { label: "LoopedAR (64 exp)",   val: 15.85, max: 100, txt: "15.9 MiB · 81 t/s", col: "#22d3ee" },
+        { label: "BlockDiff_4L B16 S4", val: 94.52, max: 100, txt: "94.5 MiB · 31 t/s", col: "#fb7185" },
+        { label: "dLoop_2L B16 S2",     val: 45.80, max: 100, txt: "45.8 MiB · 62 t/s", col: "#fbbf24" },
+        { label: "P4 H: Sleep+dLoop",   val: 3.73,  max: 100, txt: "3.7 MiB · 435 t/s", col: "#34d399" },
+      ];
+      document.getElementById("p3-bars").innerHTML = p3Rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    function drawP5() {
+      const arRows = [
+        { label: "A · AR All-VRAM",     val: 156.8, max: 180, txt: "156.8 t/s · 0 MiB · PPL 8514", col: "#64748b" },
+        { label: "C · AR NVMe (Wake1)", val: 95.5,  max: 180, txt: "95.5 t/s · 32.2 MiB · Hit 26%", col: "#fbbf24" },
+        { label: "E · AR NVMe + Sleep", val: 134.0, max: 180, txt: "134.0 t/s · 9.3 MiB · PPL 367", col: "#34d399" },
+      ];
+      document.getElementById("p5-bars-ar").innerHTML = arRows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:170px">${r.txt}</div>
+        </div>`).join("");
+
+      const dlRows = [
+        { label: "AR 2L×2Loop (base)",  val: 72.6,  max: 320, txt: "72.6 t/s · 22.6 MiB · Base 110", col: "#64748b" },
+        { label: "dLoop Pre-Sleep",     val: 24.8,  max: 320, txt: "24.8 t/s · 118.7 MiB · Hit 0%",  col: "#fb7185" },
+        { label: "Sleep λ=0.0 (LoRA)",  val: 108.9, max: 320, txt: "108.9 t/s · 24.9 MiB · Base 145", col: "#fbbf24" },
+        { label: "Sleep λ=0.1 (Sweet)", val: 255.4, max: 320, txt: "255.4 t/s · 0.19 MiB · Hit 99.3%", col: "#34d399" },
+        { label: "Sleep λ=0.3",         val: 268.5, max: 320, txt: "268.5 t/s · 0.16 MiB · Base 238", col: "#22d3ee" },
+        { label: "Sleep λ=0.6",         val: 304.9, max: 320, txt: "304.9 t/s · 0.16 MiB · Base 250", col: "#60a5fa" },
+      ];
+      document.getElementById("p5-bars-dloop").innerHTML = dlRows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (r.val/r.max)*100)}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:195px">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    function drawP6() {
+      const gBase = [100,100,100,100,100,100,100,100,96.9,100];
+      const gCum  = [62.5,71.9,56.2,67.2,62.5,66.7,78.6,74.2,75.0,82.5];
+      const sBase = [3.1,6.2,3.1,3.1,3.1,6.2,3.1,3.1,3.1,9.4];
+      const gNvme = [6.22,6.12,7.30,7.16,16.14,16.66,10.98,10.02,8.84,16.14];
+      const gHit  = [84.5,84.9,82.3,82.3,60.4,60.4,72.8,74.8,77.6,60.7];
+
+      const W = 540, H = 300, pad = { l: 48, r: 22, t: 24, b: 40 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const sx = (i) => pad.l + (i / 9) * pw;
+      const sy100 = (v) => pad.t + ph - (v / 100) * ph;
+
+      // Chart 1: Accuracy
+      let s1 = "";
+      for (let y = 0; y <= 100; y += 25) {
+        const yy = sy100(y);
+        s1 += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#232d42" stroke-dasharray="3,3"/>`;
+        s1 += `<text x="${pad.l - 8}" y="${yy + 4}" fill="#9aa7c2" font-size="10.5" text-anchor="end">${y}%</text>`;
+      }
+      const xShift = (sx(4) + sx(5)) / 2;
+      s1 += `<line x1="${xShift}" y1="${pad.t}" x2="${xShift}" y2="${H - pad.b}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+      s1 += `<text x="${xShift + 5}" y="${pad.t + 12}" fill="#fbbf24" font-size="10">Domain Shift (A→B)</text>`;
+      for (let i = 0; i < 10; i++) {
+        s1 += `<text x="${sx(i)}" y="${H - pad.b + 16}" fill="#9aa7c2" font-size="10" text-anchor="middle">C${i+1}</text>`;
+      }
+      const poly = (arr, col, syFn) =>
+        `<polyline fill="none" stroke="${col}" stroke-width="2.4" points="${arr.map((v,i)=>`${sx(i)},${syFn(v)}`).join(" ")}"/>` +
+        arr.map((v,i)=>`<circle cx="${sx(i)}" cy="${syFn(v)}" r="3.5" fill="${col}"/>`).join("");
+      s1 += poly(gBase, "#34d399", sy100);
+      s1 += poly(gCum,  "#60a5fa", sy100);
+      s1 += poly(sBase, "#fb7185", sy100);
+      s1 += `<text x="${pad.l+6}" y="14" fill="#34d399" font-size="10.5">● Grounded Base</text>`;
+      s1 += `<text x="${pad.l+115}" y="14" fill="#60a5fa" font-size="10.5">● Grounded Cum New</text>`;
+      s1 += `<text x="${pad.l+250}" y="14" fill="#fb7185" font-size="10.5">● Self-Replay Base (Collapse)</text>`;
+      document.getElementById("svg-p6-acc").innerHTML = s1;
+
+      // Chart 2: NVMe & Hit%
+      const syNvme = (v) => pad.t + ph - (v / 40) * ph;
+      let s2 = "";
+      for (let y = 0; y <= 40; y += 10) {
+        const yy = syNvme(y);
+        s2 += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#232d42" stroke-dasharray="3,3"/>`;
+        s2 += `<text x="${pad.l - 8}" y="${yy + 4}" fill="#9aa7c2" font-size="10.5" text-anchor="end">${y} MiB</text>`;
+      }
+      s2 += `<line x1="${pad.l}" y1="${syNvme(36.33)}" x2="${W - pad.r}" y2="${syNvme(36.33)}" stroke="#64748b" stroke-dasharray="4,3"/>`;
+      s2 += `<text x="${W - pad.r - 4}" y="${syNvme(36.33) - 5}" fill="#9aa7c2" font-size="9.5" text-anchor="end">Pre-Sleep Baseline (36.3 MiB/tok)</text>`;
+      s2 += `<line x1="${xShift}" y1="${pad.t}" x2="${xShift}" y2="${H - pad.b}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+      for (let i = 0; i < 10; i++) {
+        s2 += `<text x="${sx(i)}" y="${H - pad.b + 16}" fill="#9aa7c2" font-size="10" text-anchor="middle">C${i+1}</text>`;
+      }
+      s2 += poly(gNvme, "#22d3ee", syNvme);
+      s2 += `<text x="${pad.l+6}" y="14" fill="#22d3ee" font-size="10.5">● Post-Sleep NVMe MiB/tok (낮을수록 우수)</text>`;
+      document.getElementById("svg-p6-nvme").innerHTML = s2;
+    }
+
+    function drawP7() {
+      const rows = [
+        { label: "1 · Sync Individual",     val: 51.7, max: 90, txt: "51.7 t/s · p95 51.2 ms · Hit 27.7%", col: "#64748b" },
+        { label: "2 · Packed Sync",         val: 63.9, max: 90, txt: "63.9 t/s (+24%) · p95 48.2 ms", col: "#fbbf24" },
+        { label: "3 · Packed Async Pref",   val: 68.9, max: 90, txt: "68.9 t/s (+33%) · Hit 47.1% · Prec 87%", col: "#60a5fa" },
+        { label: "4 · Sleep + Async Pref",  val: 83.6, max: 90, txt: "83.6 t/s (+62%) · p95 21.4 ms · Hit 79%", col: "#34d399" },
+      ];
+      document.getElementById("p7-bars").innerHTML = rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:240px">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    function drawP8() {
+      const rows = [
+        { label: "1 · All-RAG (0/78)",        val: 100.0, txt: "EM 100% · Vol 100% · Infer 5.56s · 51 tok", col: "#60a5fa" },
+        { label: "2 · All-Sleep (78/0)",      val: 84.0,  txt: "EM 84% · Vol 0% · Infer 3.95s · Sleep 11.4s", col: "#fb7185" },
+        { label: "3 · Hybrid Merged (8/70)",  val: 100.0, txt: "EM 100% · Vol 100% · Infer 5.22s (-6%) · 21 tok", col: "#34d399" },
+      ];
+      document.getElementById("p8-bars").innerHTML = rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${r.val}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:270px">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    function drawP9() {
+      const rows = [
+        { label: "1 · AR 2-Loop (Pre-Sleep)",       val: 8.0,  max: 100, txt: "8.0 t/s · Hit 0% · 460 MiB/tok · PPL 15405", col: "#64748b" },
+        { label: "2 · LoopD K=4 (Pre-Sleep)",       val: 6.3,  max: 100, txt: "6.3 t/s · Acc 5.8% (1.22 tok/V) · 580 MiB", col: "#fb7185" },
+        { label: "3 · AR 2-Loop (Sleep+Merged)",    val: 73.1, max: 100, txt: "73.1 t/s · Hit 95.9% · 7.55 MiB · PPL 629", col: "#60a5fa" },
+        { label: "4 · LoopD K=4 (Sleep+Merged)",    val: 92.0, max: 100, txt: "92.0 t/s (+26%) · 1.99 tok/V · Exact 100%", col: "#34d399" },
+      ];
+      document.getElementById("p9-bars").innerHTML = rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:270px">${r.txt}</div>
+        </div>`).join("");
+    }
+
+    drawPareto();
+    renderP4Bars("toks");
+    drawP1();
+    drawP2();
+    drawP3();
+    drawP5();
+    drawP6();
+    drawP7();
+    drawP8();
+    drawP9();
+  </script>
+</body>
+</html>

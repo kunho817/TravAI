@@ -1,0 +1,1531 @@
+{
+  "seed": 2026,
+  "gpu_name": "NVIDIA GeForce RTX 3080 Ti",
+  "torch_version": "2.6.0+cu124",
+  "model_config": {
+    "vocab_size": 512,
+    "max_seq_len": 11,
+    "d_model": 512,
+    "n_heads": 8,
+    "n_layers": 4,
+    "num_experts": 32,
+    "top_k": 2,
+    "d_ff": 2048,
+    "dropout": 0.0,
+    "default_loops": 1,
+    "dtype": "float32"
+  },
+  "checkpoint": "D:\\d\\TravAI\\data\\checkpoints\\phase2_base.pt",
+  "train_info": {
+    "steps": 100,
+    "batch_size": 64,
+    "lr": 0.0008,
+    "train_sec": 13.247629900000902,
+    "base_acc": 1.0,
+    "history": [
+      {
+        "step": 50,
+        "ce_loss": 0.01766936108469963,
+        "base_acc": 0.9765625
+      },
+      {
+        "step": 100,
+        "ce_loss": 0.0010970861185342073,
+        "base_acc": 1.0
+      }
+    ]
+  },
+  "split_sizes": {
+    "base_train": 2048,
+    "base_val": 256,
+    "wake_new_high_reuse": 192,
+    "wake_new_low_reuse": 48,
+    "holdout_novel": 64
+  },
+  "wake1_trace": {
+    "path": "D:\\d\\TravAI\\data\\io_trace_phase2_high_reuse_c32_lru.json",
+    "policy": "lru",
+    "split": "wake_new_high_reuse",
+    "accesses": 14132
+  },
+  "protocol": {
+    "comparison_workload": "wake_new_high_reuse",
+    "inference_dtype": "float16",
+    "exact_match": "Greedy, four answer tokens plus EOS",
+    "cache": "Cold expert cache per split. OS page cache is uncontrolled.",
+    "io": "Expert file payload reads, including OS-cached reads. MB fields use MiB.",
+    "latency": "Synchronized per generated token, including prompt prefill in token one.",
+    "gate": "Sleep retention gate and deployed FP16 base drop within threshold",
+    "breakeven": "Queries to offset adapter bytes only. Null count means no savings."
+  },
+  "sleep": {
+    "Sleep LoRA Only": {
+      "gate_passed": true,
+      "pre_base_acc": 1.0,
+      "post_base_acc": 0.97265625,
+      "forgetting_drop": 0.02734375,
+      "adapter_params": 212992,
+      "adapter_bytes": 851968,
+      "sleep_sec": 9.045304700000997,
+      "hot_experts": {
+        "0": [
+          23,
+          1,
+          14,
+          19,
+          30,
+          31,
+          4,
+          17
+        ],
+        "1": [
+          15,
+          13,
+          10,
+          27,
+          12,
+          8,
+          6,
+          11
+        ],
+        "2": [
+          28,
+          24,
+          6,
+          14,
+          8,
+          13,
+          4,
+          31
+        ],
+        "3": [
+          3,
+          19,
+          0,
+          5,
+          29,
+          13,
+          10,
+          7
+        ]
+      },
+      "final_ce_loss": 0.1572457253932953,
+      "final_io_loss": -0.0,
+      "config": {
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "sleep_steps": 120,
+        "batch_size": 32,
+        "lr": 0.002,
+        "replay_ratio": 0.5,
+        "enable_lora": true,
+        "enable_router_opt": false,
+        "lambda_io": 0.06,
+        "hot_experts_per_layer": 8,
+        "max_forgetting_drop": 0.05
+      }
+    },
+    "Sleep LoRA + I/O-Aware Router": {
+      "gate_passed": true,
+      "pre_base_acc": 1.0,
+      "post_base_acc": 1.0,
+      "forgetting_drop": 0.0,
+      "adapter_params": 212992,
+      "adapter_bytes": 851968,
+      "sleep_sec": 6.720427199998085,
+      "hot_experts": {
+        "0": [
+          23,
+          1,
+          14,
+          19,
+          30,
+          31,
+          4,
+          17
+        ],
+        "1": [
+          15,
+          13,
+          10,
+          27,
+          12,
+          8,
+          6,
+          11
+        ],
+        "2": [
+          28,
+          24,
+          6,
+          14,
+          8,
+          13,
+          4,
+          31
+        ],
+        "3": [
+          3,
+          19,
+          0,
+          5,
+          29,
+          13,
+          10,
+          7
+        ]
+      },
+      "final_ce_loss": 0.004924304783344269,
+      "final_io_loss": 0.07211241126060486,
+      "config": {
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "sleep_steps": 120,
+        "batch_size": 32,
+        "lr": 0.002,
+        "replay_ratio": 0.5,
+        "enable_lora": true,
+        "enable_router_opt": true,
+        "lambda_io": 0.06,
+        "hot_experts_per_layer": 8,
+        "max_forgetting_drop": 0.05
+      }
+    }
+  },
+  "runs": {
+    "Wake 1 Baseline": {
+      "lru": {
+        "base_val": {
+          "name": "Wake 1 Baseline / lru / base_val",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "base_val",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 256,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 19177.5818,
+          "ttft_ms": 338.90360000077635,
+          "median_token_ms": 8.816300000034971,
+          "p95_token_ms": 35.98485499878734,
+          "tokens_per_sec": 67.35814361820385,
+          "total_tokens": 1280,
+          "nvme_bytes_per_token": 53618278.4,
+          "nvme_mb_total": 65452.0,
+          "cache_hit_rate": 0.12916444917509312,
+          "byte_hit_rate": 0.12916444917509312,
+          "peak_vram_mb": 153.591796875,
+          "peak_ram_mb": 1792.40234375,
+          "store_stats": {
+            "hits": 2427,
+            "misses": 16363,
+            "hit_rate": 0.12916444917509312,
+            "byte_hit_rate": 0.12916444917509312,
+            "nvme_bytes_read": 68631396352,
+            "nvme_io_ms": 9013.453600000063,
+            "evictions": 16331,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 256,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 33.697099999699276,
+            "p95_query_ms": 101.47640000286628,
+            "nvme_bytes_per_query": 268091392.0
+          },
+          "nvme_mb_per_tok": 51.134375
+        },
+        "wake_new_high_reuse": {
+          "name": "Wake 1 Baseline / lru / wake_new_high_reuse",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "wake_new_high_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 192,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 13459.5258,
+          "ttft_ms": 36.114599999564234,
+          "median_token_ms": 8.650300000226707,
+          "p95_token_ms": 35.25821999901382,
+          "tokens_per_sec": 72.03631566832165,
+          "total_tokens": 960,
+          "nvme_bytes_per_token": 53127850.666666664,
+          "nvme_mb_total": 48640.0,
+          "cache_hit_rate": 0.13954146617605434,
+          "byte_hit_rate": 0.13954146617605434,
+          "peak_vram_mb": 153.5888671875,
+          "peak_ram_mb": 1792.515625,
+          "store_stats": {
+            "hits": 1972,
+            "misses": 12160,
+            "hit_rate": 0.13954146617605434,
+            "byte_hit_rate": 0.13954146617605434,
+            "nvme_bytes_read": 51002736640,
+            "nvme_io_ms": 6073.48299999999,
+            "evictions": 12128,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 33.80604999983916,
+            "p95_query_ms": 95.00390000539483,
+            "nvme_bytes_per_query": 265639253.33333334
+          },
+          "nvme_mb_per_tok": 50.666666666666664
+        },
+        "wake_new_low_reuse": {
+          "name": "Wake 1 Baseline / lru / wake_new_low_reuse",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "wake_new_low_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 48,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 3322.773,
+          "ttft_ms": 37.15359999841894,
+          "median_token_ms": 8.651349999126978,
+          "p95_token_ms": 35.95017499901587,
+          "tokens_per_sec": 72.9924964933067,
+          "total_tokens": 240,
+          "nvme_bytes_per_token": 54036616.53333333,
+          "nvme_mb_total": 12368.0,
+          "cache_hit_rate": 0.12482309651853948,
+          "byte_hit_rate": 0.12482309651853948,
+          "peak_vram_mb": 153.58251953125,
+          "peak_ram_mb": 1664.54296875,
+          "store_stats": {
+            "hits": 441,
+            "misses": 3092,
+            "hit_rate": 0.12482309651853948,
+            "byte_hit_rate": 0.12482309651853948,
+            "nvme_bytes_read": 12968787968,
+            "nvme_io_ms": 1553.9808000000005,
+            "evictions": 3060,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 34.28590000112308,
+            "p95_query_ms": 82.77200000520679,
+            "nvme_bytes_per_query": 270183082.6666667
+          },
+          "nvme_mb_per_tok": 51.53333333333333
+        },
+        "holdout_novel": {
+          "name": "Wake 1 Baseline / lru / holdout_novel",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "holdout_novel",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 64,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 4592.6852,
+          "ttft_ms": 36.91839999737567,
+          "median_token_ms": 8.846350001476821,
+          "p95_token_ms": 36.09914999742614,
+          "tokens_per_sec": 70.3439339153351,
+          "total_tokens": 320,
+          "nvme_bytes_per_token": 54525952.0,
+          "nvme_mb_total": 16640.0,
+          "cache_hit_rate": 0.12384161752316765,
+          "byte_hit_rate": 0.12384161752316765,
+          "peak_vram_mb": 153.5830078125,
+          "peak_ram_mb": 1664.62890625,
+          "store_stats": {
+            "hits": 588,
+            "misses": 4160,
+            "hit_rate": 0.12384161752316765,
+            "byte_hit_rate": 0.12384161752316765,
+            "nvme_bytes_read": 17448304640,
+            "nvme_io_ms": 2142.6797000000024,
+            "evictions": 4128,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 64,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 34.43834999961837,
+            "p95_query_ms": 94.65969999655499,
+            "nvme_bytes_per_query": 272629760.0
+          },
+          "nvme_mb_per_tok": 52.0
+        }
+      },
+      "lfu": {
+        "base_val": {
+          "name": "Wake 1 Baseline / lfu / base_val",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "base_val",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 256,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 16730.592,
+          "ttft_ms": 43.38909999933094,
+          "median_token_ms": 8.937250000599306,
+          "p95_token_ms": 31.972199998199354,
+          "tokens_per_sec": 77.3380658271103,
+          "total_tokens": 1280,
+          "nvme_bytes_per_token": 42942464.0,
+          "nvme_mb_total": 52420.0,
+          "cache_hit_rate": 0.3025545502927089,
+          "byte_hit_rate": 0.3025545502927089,
+          "peak_vram_mb": 157.583984375,
+          "peak_ram_mb": 1666.62890625,
+          "store_stats": {
+            "hits": 5685,
+            "misses": 13105,
+            "hit_rate": 0.3025545502927089,
+            "byte_hit_rate": 0.3025545502927089,
+            "nvme_bytes_read": 54966353920,
+            "nvme_io_ms": 6705.327300000012,
+            "evictions": 13073,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 256,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 28.535899999042158,
+            "p95_query_ms": 88.65070000319974,
+            "nvme_bytes_per_query": 214712320.0
+          },
+          "nvme_mb_per_tok": 40.953125
+        },
+        "wake_new_high_reuse": {
+          "name": "Wake 1 Baseline / lfu / wake_new_high_reuse",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "wake_new_high_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 192,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 12363.0505,
+          "ttft_ms": 34.5396000011533,
+          "median_token_ms": 8.226600000853068,
+          "p95_token_ms": 32.12964500089583,
+          "tokens_per_sec": 78.49325011187237,
+          "total_tokens": 960,
+          "nvme_bytes_per_token": 44048930.13333333,
+          "nvme_mb_total": 40328.0,
+          "cache_hit_rate": 0.28658363996603453,
+          "byte_hit_rate": 0.28658363996603453,
+          "peak_vram_mb": 153.5888671875,
+          "peak_ram_mb": 1666.6328125,
+          "store_stats": {
+            "hits": 4050,
+            "misses": 10082,
+            "hit_rate": 0.28658363996603453,
+            "byte_hit_rate": 0.28658363996603453,
+            "nvme_bytes_read": 42286972928,
+            "nvme_io_ms": 5116.5468000000055,
+            "evictions": 10050,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 29.82470000097237,
+            "p95_query_ms": 88.06940000067698,
+            "nvme_bytes_per_query": 220244650.66666666
+          },
+          "nvme_mb_per_tok": 42.00833333333333
+        },
+        "wake_new_low_reuse": {
+          "name": "Wake 1 Baseline / lfu / wake_new_low_reuse",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "wake_new_low_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 48,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 3097.4904,
+          "ttft_ms": 46.0309000009147,
+          "median_token_ms": 8.201450000342447,
+          "p95_token_ms": 31.44082999915554,
+          "tokens_per_sec": 78.31607132856503,
+          "total_tokens": 240,
+          "nvme_bytes_per_token": 43673190.4,
+          "nvme_mb_total": 9996.0,
+          "cache_hit_rate": 0.29266911972827625,
+          "byte_hit_rate": 0.29266911972827625,
+          "peak_vram_mb": 153.58251953125,
+          "peak_ram_mb": 1666.640625,
+          "store_stats": {
+            "hits": 1034,
+            "misses": 2499,
+            "hit_rate": 0.29266911972827625,
+            "byte_hit_rate": 0.29266911972827625,
+            "nvme_bytes_read": 10481565696,
+            "nvme_io_ms": 1284.9875999999997,
+            "evictions": 2467,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 30.22610000152781,
+            "p95_query_ms": 85.4222000016307,
+            "nvme_bytes_per_query": 218365952.0
+          },
+          "nvme_mb_per_tok": 41.65
+        },
+        "holdout_novel": {
+          "name": "Wake 1 Baseline / lfu / holdout_novel",
+          "config": {
+            "stage": "Wake 1 Baseline",
+            "split": "holdout_novel",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 64,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 4016.4267,
+          "ttft_ms": 38.89089999938733,
+          "median_token_ms": 8.544800000890973,
+          "p95_token_ms": 30.86321499977203,
+          "tokens_per_sec": 80.54270885383201,
+          "total_tokens": 320,
+          "nvme_bytes_per_token": 44787302.4,
+          "nvme_mb_total": 13668.0,
+          "cache_hit_rate": 0.2803285593934288,
+          "byte_hit_rate": 0.2803285593934288,
+          "peak_vram_mb": 153.5830078125,
+          "peak_ram_mb": 1666.65625,
+          "store_stats": {
+            "hits": 1331,
+            "misses": 3417,
+            "hit_rate": 0.2803285593934288,
+            "byte_hit_rate": 0.2803285593934288,
+            "nvme_bytes_read": 14331936768,
+            "nvme_io_ms": 1744.0493,
+            "evictions": 3385,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 64,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 29.373049999776413,
+            "p95_query_ms": 74.0734999999404,
+            "nvme_bytes_per_query": 223936512.0
+          },
+          "nvme_mb_per_tok": 42.7125
+        }
+      }
+    },
+    "Sleep LoRA Only": {
+      "lru": {
+        "base_val": {
+          "name": "Sleep LoRA Only / lru / base_val",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "base_val",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 256,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 19516.8709,
+          "ttft_ms": 213.71859999999288,
+          "median_token_ms": 9.64659999954165,
+          "p95_token_ms": 35.08879000128218,
+          "tokens_per_sec": 66.22058720166716,
+          "total_tokens": 1280,
+          "nvme_bytes_per_token": 49066803.2,
+          "nvme_mb_total": 59896.0,
+          "cache_hit_rate": 0.16792620582351633,
+          "byte_hit_rate": 0.16792620582351633,
+          "peak_vram_mb": 154.623046875,
+          "peak_ram_mb": 1759.90625,
+          "store_stats": {
+            "hits": 3022,
+            "misses": 14974,
+            "hit_rate": 0.16792620582351633,
+            "byte_hit_rate": 0.16792620582351633,
+            "nvme_bytes_read": 62805508096,
+            "nvme_io_ms": 8260.658500000016,
+            "evictions": 14942,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.97265625,
+          "extra": {
+            "unique_queries": 256,
+            "unique_acc": 0.97265625,
+            "median_ttft_ms": 32.61949999978242,
+            "p95_query_ms": 105.25649999908637,
+            "nvme_bytes_per_query": 245334016.0
+          },
+          "nvme_mb_per_tok": 46.79375
+        },
+        "wake_new_high_reuse": {
+          "name": "Sleep LoRA Only / lru / wake_new_high_reuse",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "wake_new_high_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 192,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 15467.0721,
+          "ttft_ms": 31.478999997489154,
+          "median_token_ms": 10.236100000838633,
+          "p95_token_ms": 36.46467999988089,
+          "tokens_per_sec": 62.651981633854255,
+          "total_tokens": 960,
+          "nvme_bytes_per_token": 49269964.8,
+          "nvme_mb_total": 45108.0,
+          "cache_hit_rate": 0.1664572400029566,
+          "byte_hit_rate": 0.1664572400029566,
+          "peak_vram_mb": 154.6201171875,
+          "peak_ram_mb": 1759.9453125,
+          "store_stats": {
+            "hits": 2252,
+            "misses": 11277,
+            "hit_rate": 0.1664572400029566,
+            "byte_hit_rate": 0.1664572400029566,
+            "nvme_bytes_read": 47299166208,
+            "nvme_io_ms": 6730.368199999963,
+            "evictions": 11245,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.9895833333333334,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.9791666666666666,
+            "median_ttft_ms": 34.03240000079677,
+            "p95_query_ms": 106.99910000039381,
+            "nvme_bytes_per_query": 246349824.0
+          },
+          "nvme_mb_per_tok": 46.9875
+        },
+        "wake_new_low_reuse": {
+          "name": "Sleep LoRA Only / lru / wake_new_low_reuse",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "wake_new_low_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 48,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 4265.953,
+          "ttft_ms": 35.62860000238288,
+          "median_token_ms": 14.587350000510924,
+          "p95_token_ms": 43.121604998304974,
+          "tokens_per_sec": 56.7799722846154,
+          "total_tokens": 240,
+          "nvme_bytes_per_token": 48164590.93333333,
+          "nvme_mb_total": 11024.0,
+          "cache_hit_rate": 0.18413262285375961,
+          "byte_hit_rate": 0.18413262285375961,
+          "peak_vram_mb": 154.61376953125,
+          "peak_ram_mb": 1759.96484375,
+          "store_stats": {
+            "hits": 622,
+            "misses": 2756,
+            "hit_rate": 0.18413262285375961,
+            "byte_hit_rate": 0.18413262285375961,
+            "nvme_bytes_read": 11559501824,
+            "nvme_io_ms": 1524.1277000000023,
+            "evictions": 2724,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 40.08444999999483,
+            "p95_query_ms": 110.0838999991538,
+            "nvme_bytes_per_query": 240822954.66666666
+          },
+          "nvme_mb_per_tok": 45.93333333333333
+        },
+        "holdout_novel": {
+          "name": "Sleep LoRA Only / lru / holdout_novel",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "holdout_novel",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 64,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 4711.3884,
+          "ttft_ms": 36.136499998974614,
+          "median_token_ms": 9.817099999054335,
+          "p95_token_ms": 34.88602500201523,
+          "tokens_per_sec": 68.59841959994696,
+          "total_tokens": 320,
+          "nvme_bytes_per_token": 49754931.2,
+          "nvme_mb_total": 15184.0,
+          "cache_hit_rate": 0.15887436295147353,
+          "byte_hit_rate": 0.15887436295147353,
+          "peak_vram_mb": 154.6142578125,
+          "peak_ram_mb": 1759.97265625,
+          "store_stats": {
+            "hits": 717,
+            "misses": 3796,
+            "hit_rate": 0.15887436295147353,
+            "byte_hit_rate": 0.15887436295147353,
+            "nvme_bytes_read": 15921577984,
+            "nvme_io_ms": 2026.0894000000017,
+            "evictions": 3764,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.953125,
+          "extra": {
+            "unique_queries": 64,
+            "unique_acc": 0.953125,
+            "median_ttft_ms": 33.2281500013778,
+            "p95_query_ms": 81.46619999024551,
+            "nvme_bytes_per_query": 248774656.0
+          },
+          "nvme_mb_per_tok": 47.45
+        }
+      },
+      "lfu": {
+        "base_val": {
+          "name": "Sleep LoRA Only / lfu / base_val",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "base_val",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 256,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 15904.3246,
+          "ttft_ms": 53.150100000493694,
+          "median_token_ms": 9.019200000693672,
+          "p95_token_ms": 27.539840001736593,
+          "tokens_per_sec": 81.44752356716525,
+          "total_tokens": 1280,
+          "nvme_bytes_per_token": 36772249.6,
+          "nvme_mb_total": 44888.0,
+          "cache_hit_rate": 0.37641698155145586,
+          "byte_hit_rate": 0.37641698155145586,
+          "peak_vram_mb": 154.623046875,
+          "peak_ram_mb": 1759.984375,
+          "store_stats": {
+            "hits": 6774,
+            "misses": 11222,
+            "hit_rate": 0.37641698155145586,
+            "byte_hit_rate": 0.37641698155145586,
+            "nvme_bytes_read": 47068479488,
+            "nvme_io_ms": 5749.796200000001,
+            "evictions": 11190,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.97265625,
+          "extra": {
+            "unique_queries": 256,
+            "unique_acc": 0.97265625,
+            "median_ttft_ms": 25.63075000034587,
+            "p95_query_ms": 77.10430000224733,
+            "nvme_bytes_per_query": 183861248.0
+          },
+          "nvme_mb_per_tok": 35.06875
+        },
+        "wake_new_high_reuse": {
+          "name": "Sleep LoRA Only / lfu / wake_new_high_reuse",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "wake_new_high_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 192,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 12694.2146,
+          "ttft_ms": 32.499699998879805,
+          "median_token_ms": 8.866450001733028,
+          "p95_token_ms": 26.998424997691473,
+          "tokens_per_sec": 76.46899142984375,
+          "total_tokens": 960,
+          "nvme_bytes_per_token": 34720972.8,
+          "nvme_mb_total": 31788.0,
+          "cache_hit_rate": 0.412595165939833,
+          "byte_hit_rate": 0.412595165939833,
+          "peak_vram_mb": 154.6201171875,
+          "peak_ram_mb": 1759.984375,
+          "store_stats": {
+            "hits": 5582,
+            "misses": 7947,
+            "hit_rate": 0.412595165939833,
+            "byte_hit_rate": 0.412595165939833,
+            "nvme_bytes_read": 33332133888,
+            "nvme_io_ms": 5023.206499999986,
+            "evictions": 7915,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.9895833333333334,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.9791666666666666,
+            "median_ttft_ms": 24.609799998870585,
+            "p95_query_ms": 90.69729999828269,
+            "nvme_bytes_per_query": 173604864.0
+          },
+          "nvme_mb_per_tok": 33.1125
+        },
+        "wake_new_low_reuse": {
+          "name": "Sleep LoRA Only / lfu / wake_new_low_reuse",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "wake_new_low_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 48,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 2915.8467,
+          "ttft_ms": 37.28409999894211,
+          "median_token_ms": 8.469000000332016,
+          "p95_token_ms": 28.8121100025819,
+          "tokens_per_sec": 83.33350694357225,
+          "total_tokens": 240,
+          "nvme_bytes_per_token": 37189495.46666667,
+          "nvme_mb_total": 8512.0,
+          "cache_hit_rate": 0.3700414446417999,
+          "byte_hit_rate": 0.3700414446417999,
+          "peak_vram_mb": 154.61376953125,
+          "peak_ram_mb": 1759.984375,
+          "store_stats": {
+            "hits": 1250,
+            "misses": 2128,
+            "hit_rate": 0.3700414446417999,
+            "byte_hit_rate": 0.3700414446417999,
+            "nvme_bytes_read": 8925478912,
+            "nvme_io_ms": 1090.5943000000018,
+            "evictions": 2096,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 27.149700001245947,
+            "p95_query_ms": 65.77170000673505,
+            "nvme_bytes_per_query": 185947477.33333334
+          },
+          "nvme_mb_per_tok": 35.46666666666667
+        },
+        "holdout_novel": {
+          "name": "Sleep LoRA Only / lfu / holdout_novel",
+          "config": {
+            "stage": "Sleep LoRA Only",
+            "split": "holdout_novel",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 64,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 4512.5979,
+          "ttft_ms": 36.303200002294034,
+          "median_token_ms": 9.62709999839717,
+          "p95_token_ms": 32.955069999115956,
+          "tokens_per_sec": 71.65979102144559,
+          "total_tokens": 320,
+          "nvme_bytes_per_token": 39767244.8,
+          "nvme_mb_total": 12136.0,
+          "cache_hit_rate": 0.3277199202304454,
+          "byte_hit_rate": 0.3277199202304454,
+          "peak_vram_mb": 154.6142578125,
+          "peak_ram_mb": 1759.984375,
+          "store_stats": {
+            "hits": 1479,
+            "misses": 3034,
+            "hit_rate": 0.3277199202304454,
+            "byte_hit_rate": 0.3277199202304454,
+            "nvme_bytes_read": 12725518336,
+            "nvme_io_ms": 1609.8988999999995,
+            "evictions": 3002,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.953125,
+          "extra": {
+            "unique_queries": 64,
+            "unique_acc": 0.953125,
+            "median_ttft_ms": 28.55700000145589,
+            "p95_query_ms": 98.44340000563534,
+            "nvme_bytes_per_query": 198836224.0
+          },
+          "nvme_mb_per_tok": 37.925
+        }
+      }
+    },
+    "Sleep LoRA + I/O-Aware Router": {
+      "lru": {
+        "base_val": {
+          "name": "Sleep LoRA + I/O-Aware Router / lru / base_val",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "base_val",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 256,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 9472.878,
+          "ttft_ms": 122.88880000050995,
+          "median_token_ms": 6.070249999538646,
+          "p95_token_ms": 12.49795000130689,
+          "tokens_per_sec": 137.5354998735067,
+          "total_tokens": 1280,
+          "nvme_bytes_per_token": 5714739.2,
+          "nvme_mb_total": 6976.0,
+          "cache_hit_rate": 0.8732189589997092,
+          "byte_hit_rate": 0.8732189589997092,
+          "peak_vram_mb": 154.623046875,
+          "peak_ram_mb": 1856.20703125,
+          "store_stats": {
+            "hits": 12012,
+            "misses": 1744,
+            "hit_rate": 0.8732189589997092,
+            "byte_hit_rate": 0.8732189589997092,
+            "nvme_bytes_read": 7314866176,
+            "nvme_io_ms": 1271.0582999999974,
+            "evictions": 1712,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 256,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 9.416849999979604,
+            "p95_query_ms": 64.89399999918533,
+            "nvme_bytes_per_query": 28573696.0
+          },
+          "nvme_mb_per_tok": 5.45
+        },
+        "wake_new_high_reuse": {
+          "name": "Sleep LoRA + I/O-Aware Router / lru / wake_new_high_reuse",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "wake_new_high_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 192,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 6528.2307,
+          "ttft_ms": 29.57550000064657,
+          "median_token_ms": 5.932099998972262,
+          "p95_token_ms": 10.37967999964166,
+          "tokens_per_sec": 149.87805078836453,
+          "total_tokens": 960,
+          "nvme_bytes_per_token": 3648170.6666666665,
+          "nvme_mb_total": 3340.0,
+          "cache_hit_rate": 0.9181533032738679,
+          "byte_hit_rate": 0.9181533032738679,
+          "peak_vram_mb": 154.6201171875,
+          "peak_ram_mb": 1856.2109375,
+          "store_stats": {
+            "hits": 9367,
+            "misses": 835,
+            "hit_rate": 0.9181533032738679,
+            "byte_hit_rate": 0.9181533032738679,
+            "nvme_bytes_read": 3502243840,
+            "nvme_io_ms": 489.56949999999995,
+            "evictions": 803,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.9947916666666666,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.9791666666666666,
+            "median_ttft_ms": 8.740600000237464,
+            "p95_query_ms": 37.10010000213515,
+            "nvme_bytes_per_query": 18240853.333333332
+          },
+          "nvme_mb_per_tok": 3.4791666666666665
+        },
+        "wake_new_low_reuse": {
+          "name": "Sleep LoRA + I/O-Aware Router / lru / wake_new_low_reuse",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "wake_new_low_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 48,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 1657.2396,
+          "ttft_ms": 24.955999997473555,
+          "median_token_ms": 6.1934500008646864,
+          "p95_token_ms": 9.924424997734604,
+          "tokens_per_sec": 147.62299302026815,
+          "total_tokens": 240,
+          "nvme_bytes_per_token": 3460300.8,
+          "nvme_mb_total": 792.0,
+          "cache_hit_rate": 0.9219242902208202,
+          "byte_hit_rate": 0.9219242902208202,
+          "peak_vram_mb": 154.61376953125,
+          "peak_ram_mb": 1856.22265625,
+          "store_stats": {
+            "hits": 2338,
+            "misses": 198,
+            "hit_rate": 0.9219242902208202,
+            "byte_hit_rate": 0.9219242902208202,
+            "nvme_bytes_read": 830472192,
+            "nvme_io_ms": 133.02530000000004,
+            "evictions": 166,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 8.705949998329743,
+            "p95_query_ms": 48.43740000433172,
+            "nvme_bytes_per_query": 17301504.0
+          },
+          "nvme_mb_per_tok": 3.3
+        },
+        "holdout_novel": {
+          "name": "Sleep LoRA + I/O-Aware Router / lru / holdout_novel",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "holdout_novel",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lru",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 64,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 3016.2491,
+          "ttft_ms": 22.325800000544405,
+          "median_token_ms": 7.483749999664724,
+          "p95_token_ms": 18.10672000046907,
+          "tokens_per_sec": 107.70090771258526,
+          "total_tokens": 320,
+          "nvme_bytes_per_token": 6003097.6,
+          "nvme_mb_total": 1832.0,
+          "cache_hit_rate": 0.8660427025446037,
+          "byte_hit_rate": 0.8660427025446037,
+          "peak_vram_mb": 154.6142578125,
+          "peak_ram_mb": 1856.23046875,
+          "store_stats": {
+            "hits": 2961,
+            "misses": 458,
+            "hit_rate": 0.8660427025446037,
+            "byte_hit_rate": 0.8660427025446037,
+            "nvme_bytes_read": 1920991232,
+            "nvme_io_ms": 282.44849999999997,
+            "evictions": 426,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 64,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 10.298999999577063,
+            "p95_query_ms": 72.85649999903399,
+            "nvme_bytes_per_query": 30015488.0
+          },
+          "nvme_mb_per_tok": 5.725
+        }
+      },
+      "lfu": {
+        "base_val": {
+          "name": "Sleep LoRA + I/O-Aware Router / lfu / base_val",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "base_val",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 256,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 8785.3226,
+          "ttft_ms": 27.907499999855645,
+          "median_token_ms": 6.058649998522014,
+          "p95_token_ms": 10.089865001646102,
+          "tokens_per_sec": 148.53199332719484,
+          "total_tokens": 1280,
+          "nvme_bytes_per_token": 3748659.2,
+          "nvme_mb_total": 4576.0,
+          "cache_hit_rate": 0.9168362896190753,
+          "byte_hit_rate": 0.9168362896190753,
+          "peak_vram_mb": 158.59912109375,
+          "peak_ram_mb": 1856.23046875,
+          "store_stats": {
+            "hits": 12612,
+            "misses": 1144,
+            "hit_rate": 0.9168362896190753,
+            "byte_hit_rate": 0.9168362896190753,
+            "nvme_bytes_read": 4798283776,
+            "nvme_io_ms": 733.0976,
+            "evictions": 1112,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 256,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 9.00645000001532,
+            "p95_query_ms": 39.66310000032536,
+            "nvme_bytes_per_query": 18743296.0
+          },
+          "nvme_mb_per_tok": 3.575
+        },
+        "wake_new_high_reuse": {
+          "name": "Sleep LoRA + I/O-Aware Router / lfu / wake_new_high_reuse",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "wake_new_high_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 192,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 7100.6928,
+          "ttft_ms": 23.3914000018558,
+          "median_token_ms": 5.947449999439414,
+          "p95_token_ms": 12.707180002507805,
+          "tokens_per_sec": 137.653056395919,
+          "total_tokens": 960,
+          "nvme_bytes_per_token": 2652023.466666667,
+          "nvme_mb_total": 2428.0,
+          "cache_hit_rate": 0.9405018623799255,
+          "byte_hit_rate": 0.9405018623799255,
+          "peak_vram_mb": 158.513671875,
+          "peak_ram_mb": 1856.23828125,
+          "store_stats": {
+            "hits": 9595,
+            "misses": 607,
+            "hit_rate": 0.9405018623799255,
+            "byte_hit_rate": 0.9405018623799255,
+            "nvme_bytes_read": 2545942528,
+            "nvme_io_ms": 437.56469999999996,
+            "evictions": 575,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.9947916666666666,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.9791666666666666,
+            "median_ttft_ms": 8.588949998738826,
+            "p95_query_ms": 67.84200000038254,
+            "nvme_bytes_per_query": 13260117.333333334
+          },
+          "nvme_mb_per_tok": 2.529166666666667
+        },
+        "wake_new_low_reuse": {
+          "name": "Sleep LoRA + I/O-Aware Router / lfu / wake_new_low_reuse",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "wake_new_low_reuse",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 48,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 1566.9114,
+          "ttft_ms": 26.24880000075791,
+          "median_token_ms": 5.787299996882211,
+          "p95_token_ms": 9.096015000795887,
+          "tokens_per_sec": 156.25577820989713,
+          "total_tokens": 240,
+          "nvme_bytes_per_token": 2586487.466666667,
+          "nvme_mb_total": 592.0,
+          "cache_hit_rate": 0.9416403785488959,
+          "byte_hit_rate": 0.9416403785488959,
+          "peak_vram_mb": 158.58984375,
+          "peak_ram_mb": 1856.23828125,
+          "store_stats": {
+            "hits": 2388,
+            "misses": 148,
+            "hit_rate": 0.9416403785488959,
+            "byte_hit_rate": 0.9416403785488959,
+            "nvme_bytes_read": 620756992,
+            "nvme_io_ms": 98.81190000000004,
+            "evictions": 116,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 0.0,
+          "extra": {
+            "unique_queries": 48,
+            "unique_acc": 0.0,
+            "median_ttft_ms": 8.359099998415331,
+            "p95_query_ms": 35.366799995244946,
+            "nvme_bytes_per_query": 12932437.333333334
+          },
+          "nvme_mb_per_tok": 2.466666666666667
+        },
+        "holdout_novel": {
+          "name": "Sleep LoRA + I/O-Aware Router / lfu / holdout_novel",
+          "config": {
+            "stage": "Sleep LoRA + I/O-Aware Router",
+            "split": "holdout_novel",
+            "storage": {
+              "store_dir": "D:\\d\\TravAI\\data\\experts\\phase2",
+              "max_vram_experts": 32,
+              "eviction_policy": "lfu",
+              "dtype": "float16",
+              "pinned_buffer": true,
+              "record_io_trace": true
+            },
+            "num_queries": 64,
+            "tokens_per_query": 5
+          },
+          "elapsed_ms": 2163.0796,
+          "ttft_ms": 24.047999999311287,
+          "median_token_ms": 6.111400000008871,
+          "p95_token_ms": 9.638264998648085,
+          "tokens_per_sec": 150.82350576823683,
+          "total_tokens": 320,
+          "nvme_bytes_per_token": 3945267.2,
+          "nvme_mb_total": 1204.0,
+          "cache_hit_rate": 0.9119625621526762,
+          "byte_hit_rate": 0.9119625621526762,
+          "peak_vram_mb": 158.59033203125,
+          "peak_ram_mb": 1856.23828125,
+          "store_stats": {
+            "hits": 3118,
+            "misses": 301,
+            "hit_rate": 0.9119625621526762,
+            "byte_hit_rate": 0.9119625621526762,
+            "nvme_bytes_read": 1262485504,
+            "nvme_io_ms": 185.537,
+            "evictions": 269,
+            "vram_cached_experts": 32,
+            "max_vram_experts": 32,
+            "total_store_bytes": 536870912
+          },
+          "accuracy": 1.0,
+          "extra": {
+            "unique_queries": 64,
+            "unique_acc": 1.0,
+            "median_ttft_ms": 8.47040000007837,
+            "p95_query_ms": 36.288000002969056,
+            "nvme_bytes_per_query": 19726336.0
+          },
+          "nvme_mb_per_tok": 3.7625
+        }
+      }
+    }
+  },
+  "comparison": {
+    "lru": {
+      "Wake 1 Baseline": {
+        "base_acc": 1.0,
+        "base_drop": 0.0,
+        "new_high_acc": 0.0,
+        "new_high_unique_acc": 0.0,
+        "new_low_acc": 0.0,
+        "holdout_acc": 1.0,
+        "cache_hit_rate": 0.13954146617605434,
+        "nvme_mb_per_tok": 50.666666666666664,
+        "tokens_per_sec": 72.03631566832165,
+        "p95_ms": 35.25821999901382,
+        "peak_vram_mb": 153.5888671875,
+        "gate_passed": null,
+        "breakeven": null
+      },
+      "Sleep LoRA Only": {
+        "base_acc": 0.97265625,
+        "base_drop": 0.02734375,
+        "new_high_acc": 0.9895833333333334,
+        "new_high_unique_acc": 0.9791666666666666,
+        "new_low_acc": 0.0,
+        "holdout_acc": 0.953125,
+        "cache_hit_rate": 0.1664572400029566,
+        "nvme_mb_per_tok": 46.9875,
+        "tokens_per_sec": 62.651981633854255,
+        "p95_ms": 36.46467999988089,
+        "peak_vram_mb": 154.6201171875,
+        "gate_passed": true,
+        "breakeven": {
+          "adapter_bytes": 851968,
+          "sleep_sec": 9.045304700000997,
+          "saved_bytes_per_query": 19289429.333333336,
+          "breakeven_queries": 1
+        }
+      },
+      "Sleep LoRA + I/O-Aware Router": {
+        "base_acc": 1.0,
+        "base_drop": 0.0,
+        "new_high_acc": 0.9947916666666666,
+        "new_high_unique_acc": 0.9791666666666666,
+        "new_low_acc": 0.0,
+        "holdout_acc": 1.0,
+        "cache_hit_rate": 0.9181533032738679,
+        "nvme_mb_per_tok": 3.4791666666666665,
+        "tokens_per_sec": 149.87805078836453,
+        "p95_ms": 10.37967999964166,
+        "peak_vram_mb": 154.6201171875,
+        "gate_passed": true,
+        "breakeven": {
+          "adapter_bytes": 851968,
+          "sleep_sec": 6.720427199998085,
+          "saved_bytes_per_query": 247398400.0,
+          "breakeven_queries": 1
+        }
+      }
+    },
+    "lfu": {
+      "Wake 1 Baseline": {
+        "base_acc": 1.0,
+        "base_drop": 0.0,
+        "new_high_acc": 0.0,
+        "new_high_unique_acc": 0.0,
+        "new_low_acc": 0.0,
+        "holdout_acc": 1.0,
+        "cache_hit_rate": 0.28658363996603453,
+        "nvme_mb_per_tok": 42.00833333333333,
+        "tokens_per_sec": 78.49325011187237,
+        "p95_ms": 32.12964500089583,
+        "peak_vram_mb": 153.5888671875,
+        "gate_passed": null,
+        "breakeven": null
+      },
+      "Sleep LoRA Only": {
+        "base_acc": 0.97265625,
+        "base_drop": 0.02734375,
+        "new_high_acc": 0.9895833333333334,
+        "new_high_unique_acc": 0.9791666666666666,
+        "new_low_acc": 0.0,
+        "holdout_acc": 0.953125,
+        "cache_hit_rate": 0.412595165939833,
+        "nvme_mb_per_tok": 33.1125,
+        "tokens_per_sec": 76.46899142984375,
+        "p95_ms": 26.998424997691473,
+        "peak_vram_mb": 154.6201171875,
+        "gate_passed": true,
+        "breakeven": {
+          "adapter_bytes": 851968,
+          "sleep_sec": 9.045304700000997,
+          "saved_bytes_per_query": 46639786.66666668,
+          "breakeven_queries": 1
+        }
+      },
+      "Sleep LoRA + I/O-Aware Router": {
+        "base_acc": 1.0,
+        "base_drop": 0.0,
+        "new_high_acc": 0.9947916666666666,
+        "new_high_unique_acc": 0.9791666666666666,
+        "new_low_acc": 0.0,
+        "holdout_acc": 1.0,
+        "cache_hit_rate": 0.9405018623799255,
+        "nvme_mb_per_tok": 2.529166666666667,
+        "tokens_per_sec": 137.653056395919,
+        "p95_ms": 12.707180002507805,
+        "peak_vram_mb": 158.513671875,
+        "gate_passed": true,
+        "breakeven": {
+          "adapter_bytes": 851968,
+          "sleep_sec": 6.720427199998085,
+          "saved_bytes_per_query": 206984533.3333333,
+          "breakeven_queries": 1
+        }
+      }
+    }
+  }
+}

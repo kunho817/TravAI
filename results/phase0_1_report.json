@@ -1,0 +1,494 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3080 Ti",
+  "model_config": {
+    "vocab_size": 512,
+    "max_seq_len": 64,
+    "d_model": 512,
+    "n_heads": 8,
+    "n_layers": 4,
+    "num_experts": 32,
+    "top_k": 2,
+    "d_ff": 2048,
+    "dropout": 0.0,
+    "default_loops": 1,
+    "dtype": "float16"
+  },
+  "total_params": 273261568,
+  "train_info": {
+    "steps": 200,
+    "initial_loss": 6.475,
+    "final_loss": 3.4409,
+    "train_sec": 24.81
+  },
+  "runs": [
+    {
+      "name": "phase0_vram_all__wake_high_reuse",
+      "config": {
+        "phase": 0,
+        "mode": "vram_all",
+        "split": "wake_high_reuse",
+        "max_vram_experts": 128
+      },
+      "elapsed_ms": 1451.896,
+      "ttft_ms": 186.57989999701385,
+      "median_token_ms": 4.385199998068856,
+      "p95_token_ms": 7.740249999187653,
+      "tokens_per_sec": 171.1743896930006,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 0.0,
+      "nvme_mb_total": 0.0,
+      "cache_hit_rate": 0.0,
+      "byte_hit_rate": 0.0,
+      "peak_vram_mb": 1058.83740234375,
+      "peak_ram_mb": 1706.91796875,
+      "store_stats": {},
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase0_vram_all__wake_low_reuse",
+      "config": {
+        "phase": 0,
+        "mode": "vram_all",
+        "split": "wake_low_reuse",
+        "max_vram_experts": 128
+      },
+      "elapsed_ms": 1260.733,
+      "ttft_ms": 7.824099997378653,
+      "median_token_ms": 4.388800000015181,
+      "p95_token_ms": 7.728210000277613,
+      "tokens_per_sec": 197.40951015064272,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 0.0,
+      "nvme_mb_total": 0.0,
+      "cache_hit_rate": 0.0,
+      "byte_hit_rate": 0.0,
+      "peak_vram_mb": 1058.83740234375,
+      "peak_ram_mb": 1706.92578125,
+      "store_stats": {},
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase0_vram_all__holdout_novel",
+      "config": {
+        "phase": 0,
+        "mode": "vram_all",
+        "split": "holdout_novel",
+        "max_vram_experts": 128
+      },
+      "elapsed_ms": 2146.3527,
+      "ttft_ms": 8.359400002518669,
+      "median_token_ms": 9.385749999637483,
+      "p95_token_ms": 16.272014998867235,
+      "tokens_per_sec": 115.22861910160536,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 0.0,
+      "nvme_mb_total": 0.0,
+      "cache_hit_rate": 0.0,
+      "byte_hit_rate": 0.0,
+      "peak_vram_mb": 1058.83740234375,
+      "peak_ram_mb": 1706.92578125,
+      "store_stats": {},
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c16__wake_high_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_high_reuse",
+        "max_vram_experts": 16,
+        "cache_ratio": 0.125,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 4198.9205,
+      "ttft_ms": 179.65130000084173,
+      "median_token_ms": 11.268049998761853,
+      "p95_token_ms": 43.139154999880695,
+      "tokens_per_sec": 58.04767387721687,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 47692731.733333334,
+      "nvme_mb_total": 10916.0,
+      "cache_hit_rate": 0.1442458450925055,
+      "byte_hit_rate": 0.1442458450925055,
+      "peak_vram_mb": 99.33740234375,
+      "peak_ram_mb": 1589.08203125,
+      "store_stats": {
+        "hits": 460,
+        "misses": 2729,
+        "hit_rate": 0.1442458450925055,
+        "byte_hit_rate": 0.1442458450925055,
+        "nvme_bytes_read": 11446255616,
+        "nvme_io_ms": 1951.5931999999993,
+        "evictions": 2713,
+        "vram_cached_experts": 16,
+        "max_vram_experts": 16,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c32__wake_high_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_high_reuse",
+        "max_vram_experts": 32,
+        "cache_ratio": 0.25,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 3387.1504,
+      "ttft_ms": 38.10220000013942,
+      "median_token_ms": 8.663449998493888,
+      "p95_token_ms": 31.467399998837205,
+      "tokens_per_sec": 71.97876554417454,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 41383799.46666667,
+      "nvme_mb_total": 9472.0,
+      "cache_hit_rate": 0.25744747569771087,
+      "byte_hit_rate": 0.25744747569771087,
+      "peak_vram_mb": 163.33740234375,
+      "peak_ram_mb": 1589.671875,
+      "store_stats": {
+        "hits": 821,
+        "misses": 2368,
+        "hit_rate": 0.25744747569771087,
+        "byte_hit_rate": 0.25744747569771087,
+        "nvme_bytes_read": 9932111872,
+        "nvme_io_ms": 1682.2394000000004,
+        "evictions": 2336,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lfu_c32__wake_high_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_high_reuse",
+        "max_vram_experts": 32,
+        "cache_ratio": 0.25,
+        "eviction_policy": "lfu"
+      },
+      "elapsed_ms": 2601.5518,
+      "ttft_ms": 37.805200001457706,
+      "median_token_ms": 6.8864000004396075,
+      "p95_token_ms": 28.1132849966525,
+      "tokens_per_sec": 94.06384622655077,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 29377604.266666666,
+      "nvme_mb_total": 6724.0,
+      "cache_hit_rate": 0.47287550956412666,
+      "byte_hit_rate": 0.47287550956412666,
+      "peak_vram_mb": 163.33740234375,
+      "peak_ram_mb": 1589.71484375,
+      "store_stats": {
+        "hits": 1508,
+        "misses": 1681,
+        "hit_rate": 0.47287550956412666,
+        "byte_hit_rate": 0.47287550956412666,
+        "nvme_bytes_read": 7050625024,
+        "nvme_io_ms": 983.5682999999992,
+        "evictions": 1649,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c64__wake_high_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_high_reuse",
+        "max_vram_experts": 64,
+        "cache_ratio": 0.5,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 1725.455,
+      "ttft_ms": 38.36240000237012,
+      "median_token_ms": 5.265249998046784,
+      "p95_token_ms": 17.055800000525778,
+      "tokens_per_sec": 143.1138874675792,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 9943995.733333332,
+      "nvme_mb_total": 2276.0,
+      "cache_hit_rate": 0.821574161179053,
+      "byte_hit_rate": 0.821574161179053,
+      "peak_vram_mb": 291.33740234375,
+      "peak_ram_mb": 1589.66015625,
+      "store_stats": {
+        "hits": 2620,
+        "misses": 569,
+        "hit_rate": 0.821574161179053,
+        "byte_hit_rate": 0.821574161179053,
+        "nvme_bytes_read": 2386558976,
+        "nvme_io_ms": 327.2623999999998,
+        "evictions": 505,
+        "vram_cached_experts": 64,
+        "max_vram_experts": 64,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c128__wake_high_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_high_reuse",
+        "max_vram_experts": 128,
+        "cache_ratio": 1.0,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 1423.9824,
+      "ttft_ms": 46.242100001109065,
+      "median_token_ms": 4.6368000002985355,
+      "p95_token_ms": 9.516530000291821,
+      "tokens_per_sec": 174.28721793015646,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 1765102.9333333333,
+      "nvme_mb_total": 404.0,
+      "cache_hit_rate": 0.9683286296644716,
+      "byte_hit_rate": 0.9683286296644716,
+      "peak_vram_mb": 439.33740234375,
+      "peak_ram_mb": 1589.67578125,
+      "store_stats": {
+        "hits": 3088,
+        "misses": 101,
+        "hit_rate": 0.9683286296644716,
+        "byte_hit_rate": 0.9683286296644716,
+        "nvme_bytes_read": 423624704,
+        "nvme_io_ms": 61.67169999999999,
+        "evictions": 0,
+        "vram_cached_experts": 101,
+        "max_vram_experts": 128,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c16__wake_low_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_low_reuse",
+        "max_vram_experts": 16,
+        "cache_ratio": 0.125,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 3278.4861,
+      "ttft_ms": 38.89749999871128,
+      "median_token_ms": 9.600849998605554,
+      "p95_token_ms": 33.40423500194447,
+      "tokens_per_sec": 74.45617211768605,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 47255825.06666667,
+      "nvme_mb_total": 10816.0,
+      "cache_hit_rate": 0.1440329218106996,
+      "byte_hit_rate": 0.1440329218106996,
+      "peak_vram_mb": 99.33740234375,
+      "peak_ram_mb": 1591.5078125,
+      "store_stats": {
+        "hits": 455,
+        "misses": 2704,
+        "hit_rate": 0.1440329218106996,
+        "byte_hit_rate": 0.1440329218106996,
+        "nvme_bytes_read": 11341398016,
+        "nvme_io_ms": 1471.407600000001,
+        "evictions": 2688,
+        "vram_cached_experts": 16,
+        "max_vram_experts": 16,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c32__wake_low_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_low_reuse",
+        "max_vram_experts": 32,
+        "cache_ratio": 0.25,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 4168.5583,
+      "ttft_ms": 39.247600001544924,
+      "median_token_ms": 12.655900000027032,
+      "p95_token_ms": 40.57640500141133,
+      "tokens_per_sec": 58.55282163464961,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 42205184.0,
+      "nvme_mb_total": 9660.0,
+      "cache_hit_rate": 0.2355175688509022,
+      "byte_hit_rate": 0.2355175688509022,
+      "peak_vram_mb": 163.33740234375,
+      "peak_ram_mb": 1591.51171875,
+      "store_stats": {
+        "hits": 744,
+        "misses": 2415,
+        "hit_rate": 0.2355175688509022,
+        "byte_hit_rate": 0.2355175688509022,
+        "nvme_bytes_read": 10129244160,
+        "nvme_io_ms": 1563.1576999999968,
+        "evictions": 2383,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lfu_c32__wake_low_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_low_reuse",
+        "max_vram_experts": 32,
+        "cache_ratio": 0.25,
+        "eviction_policy": "lfu"
+      },
+      "elapsed_ms": 2487.7281,
+      "ttft_ms": 35.61219999755849,
+      "median_token_ms": 6.72484999995504,
+      "p95_token_ms": 27.16552999991108,
+      "tokens_per_sec": 98.4005200457718,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 28503790.933333334,
+      "nvme_mb_total": 6524.0,
+      "cache_hit_rate": 0.4836973725862615,
+      "byte_hit_rate": 0.4836973725862615,
+      "peak_vram_mb": 167.32958984375,
+      "peak_ram_mb": 1591.51171875,
+      "store_stats": {
+        "hits": 1528,
+        "misses": 1631,
+        "hit_rate": 0.4836973725862615,
+        "byte_hit_rate": 0.4836973725862615,
+        "nvme_bytes_read": 6840909824,
+        "nvme_io_ms": 903.4824000000002,
+        "evictions": 1599,
+        "vram_cached_experts": 32,
+        "max_vram_experts": 32,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c64__wake_low_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_low_reuse",
+        "max_vram_experts": 64,
+        "cache_ratio": 0.5,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 1868.5051,
+      "ttft_ms": 37.40029999971739,
+      "median_token_ms": 5.714299999453942,
+      "p95_token_ms": 18.706929999098058,
+      "tokens_per_sec": 131.8927059455085,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 12582912.0,
+      "nvme_mb_total": 2880.0,
+      "cache_hit_rate": 0.7720797720797721,
+      "byte_hit_rate": 0.7720797720797721,
+      "peak_vram_mb": 291.33740234375,
+      "peak_ram_mb": 1591.51171875,
+      "store_stats": {
+        "hits": 2439,
+        "misses": 720,
+        "hit_rate": 0.7720797720797721,
+        "byte_hit_rate": 0.7720797720797721,
+        "nvme_bytes_read": 3019898880,
+        "nvme_io_ms": 424.57099999999963,
+        "evictions": 656,
+        "vram_cached_experts": 64,
+        "max_vram_experts": 64,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    },
+    {
+      "name": "phase1_nvme_lru_c128__wake_low_reuse",
+      "config": {
+        "phase": 1,
+        "mode": "nvme_tiered",
+        "split": "wake_low_reuse",
+        "max_vram_experts": 128,
+        "cache_ratio": 1.0,
+        "eviction_policy": "lru"
+      },
+      "elapsed_ms": 1392.1304,
+      "ttft_ms": 37.268399999447865,
+      "median_token_ms": 4.579749998811167,
+      "p95_token_ms": 8.630405001713367,
+      "tokens_per_sec": 178.17740992176866,
+      "total_tokens": 240,
+      "nvme_bytes_per_token": 1782579.2,
+      "nvme_mb_total": 408.0,
+      "cache_hit_rate": 0.9677113010446344,
+      "byte_hit_rate": 0.9677113010446344,
+      "peak_vram_mb": 443.33740234375,
+      "peak_ram_mb": 1591.51171875,
+      "store_stats": {
+        "hits": 3057,
+        "misses": 102,
+        "hit_rate": 0.9677113010446344,
+        "byte_hit_rate": 0.9677113010446344,
+        "nvme_bytes_read": 427819008,
+        "nvme_io_ms": 65.12479999999998,
+        "evictions": 0,
+        "vram_cached_experts": 102,
+        "max_vram_experts": 128,
+        "total_store_bytes": 536870912
+      },
+      "accuracy": 0.0,
+      "extra": {
+        "num_samples": 48
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Python / PyTorch artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Large model checkpoints, NVMe expert dumps, and downloaded datasets (reproducible via scripts)
+data/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
