@@ -1,22 +1,24 @@
 {
   "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "trace_source": "wake_train_only",
+  "holdout_isolated": true,
   "pretrain": {
     "ar": {
       "steps": 200,
       "initial_ce": 6.4281,
       "final_ce": 0.0008,
-      "train_sec": 24.35
+      "train_sec": 25.81
     },
     "dloop": {
       "steps": 200,
       "initial_ce": 6.4221,
       "final_ce": 0.0014,
-      "train_sec": 21.62
+      "train_sec": 21.51
     }
   },
   "sleep": {
     "ar": {
-      "sleep_sec": 21.26,
+      "sleep_sec": 23.87,
       "adapter_params": 212992,
       "adapter_bytes": 851968,
       "hot_per_layer": 6,
@@ -27,13 +29,13 @@
       "gate_passed": true
     },
     "dloop": {
-      "sleep_sec": 23.41,
+      "sleep_sec": 19.85,
       "adapter_params": 114688,
       "adapter_bytes": 458752,
       "hot_per_layer": 10,
       "total_hot_budget": 20,
-      "final_ce": 0.0208,
-      "final_io_loss": 0.0067,
+      "final_ce": 0.0222,
+      "final_io_loss": 0.0049,
       "post_base_em": 1.0,
       "gate_passed": true
     }
@@ -49,24 +51,25 @@
           "dloop": false,
           "split": "base_val"
         },
-        "elapsed_ms": 3707.5389,
-        "ttft_ms": 136.06769999751123,
-        "median_token_ms": 4.2371999988972675,
-        "p95_token_ms": 7.59945499812602,
-        "tokens_per_sec": 210.43009939481675,
+        "elapsed_ms": 5615.6737,
+        "ttft_ms": 143.08470000105444,
+        "median_token_ms": 6.737699997756863,
+        "p95_token_ms": 10.937424999428908,
+        "tokens_per_sec": 139.0178177581557,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 538.81591796875,
-        "peak_ram_mb": 6009.83203125,
+        "peak_vram_mb": 540.31591796875,
+        "peak_ram_mb": 5435.24609375,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 9.95,
-          "mean_step_overlap_rate": 0.0373
+          "mean_step_overlap_rate": 0.0373,
+          "p_reuse_lt_c": 0.24545335601203716
         }
       },
       "wake_new_high": {
@@ -78,24 +81,25 @@
           "dloop": false,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 3617.5039,
-        "ttft_ms": 8.562399998481851,
-        "median_token_ms": 4.2592999980115565,
-        "p95_token_ms": 7.632604998798342,
-        "tokens_per_sec": 215.84390978154147,
+        "elapsed_ms": 5396.5942,
+        "ttft_ms": 11.81689999793889,
+        "median_token_ms": 6.608700001379475,
+        "p95_token_ms": 11.080285000207368,
+        "tokens_per_sec": 144.80247085648307,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 538.81591796875,
-        "peak_ram_mb": 6009.86328125,
+        "peak_vram_mb": 540.31591796875,
+        "peak_ram_mb": 5435.3125,
         "store_stats": {},
         "accuracy": 0.0,
         "extra": {
           "token_acc": 0.3125,
           "mean_unique_experts_per_step": 10.05,
-          "mean_step_overlap_rate": 0.0418
+          "mean_step_overlap_rate": 0.0418,
+          "p_reuse_lt_c": 0.2494172494172494
         }
       },
       "holdout_novel": {
@@ -107,24 +111,25 @@
           "dloop": false,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 3588.2978,
-        "ttft_ms": 8.508399998390814,
-        "median_token_ms": 4.236299997501192,
-        "p95_token_ms": 7.639274999564804,
-        "tokens_per_sec": 217.52675982542053,
+        "elapsed_ms": 5455.8963,
+        "ttft_ms": 13.192599995818455,
+        "median_token_ms": 6.676800003333483,
+        "p95_token_ms": 11.244669999723556,
+        "tokens_per_sec": 143.21794498475265,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 538.81591796875,
-        "peak_ram_mb": 6009.87109375,
+        "peak_vram_mb": 540.31591796875,
+        "peak_ram_mb": 5435.34375,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 9.99,
-          "mean_step_overlap_rate": 0.0416
+          "mean_step_overlap_rate": 0.0416,
+          "p_reuse_lt_c": 0.2509446254071661
         }
       }
     },
@@ -138,25 +143,25 @@
           "dloop": false,
           "split": "base_val"
         },
-        "elapsed_ms": 9159.1441,
-        "ttft_ms": 206.7270000006829,
-        "median_token_ms": 8.83955000062997,
-        "p95_token_ms": 32.44694000131858,
-        "tokens_per_sec": 84.51577003174016,
+        "elapsed_ms": 11130.6897,
+        "ttft_ms": 52.29639999743085,
+        "median_token_ms": 12.441149996448075,
+        "p95_token_ms": 41.21289000104298,
+        "tokens_per_sec": 69.6246215730798,
         "total_tokens": 768,
         "nvme_bytes_per_token": 31495509.333333332,
         "nvme_mb_total": 23068.0,
         "cache_hit_rate": 0.24545335601203716,
         "byte_hit_rate": 0.24545335601203716,
         "peak_vram_mb": 155.69091796875,
-        "peak_ram_mb": 4908.6015625,
+        "peak_ram_mb": 4912.21875,
         "store_stats": {
           "hits": 1876,
           "misses": 5767,
           "hit_rate": 0.24545335601203716,
           "byte_hit_rate": 0.24545335601203716,
           "nvme_bytes_read": 24188551168,
-          "nvme_io_ms": 3635.909899999994,
+          "nvme_io_ms": 4594.136700000004,
           "evictions": 5735,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
@@ -166,7 +171,8 @@
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 9.95,
-          "mean_step_overlap_rate": 0.0373
+          "mean_step_overlap_rate": 0.0373,
+          "p_reuse_lt_c": 0.24545335601203716
         }
       },
       "wake_new_high": {
@@ -178,25 +184,25 @@
           "dloop": false,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 8100.6896,
-        "ttft_ms": 43.02810000081081,
-        "median_token_ms": 8.609050000814022,
-        "p95_token_ms": 31.614650000847174,
-        "tokens_per_sec": 95.64389625500326,
+        "elapsed_ms": 11574.0563,
+        "ttft_ms": 62.32579999777954,
+        "median_token_ms": 12.579649999679532,
+        "p95_token_ms": 47.99756000356865,
+        "tokens_per_sec": 66.94369034973326,
         "total_tokens": 768,
         "nvme_bytes_per_token": 31653888.0,
         "nvme_mb_total": 23184.0,
         "cache_hit_rate": 0.2494172494172494,
         "byte_hit_rate": 0.2494172494172494,
         "peak_vram_mb": 155.69091796875,
-        "peak_ram_mb": 4910.47265625,
+        "peak_ram_mb": 4912.2109375,
         "store_stats": {
           "hits": 1926,
           "misses": 5796,
           "hit_rate": 0.2494172494172494,
           "byte_hit_rate": 0.2494172494172494,
           "nvme_bytes_read": 24310185984,
-          "nvme_io_ms": 3083.3011999999926,
+          "nvme_io_ms": 4850.957800000003,
           "evictions": 5764,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
@@ -206,7 +212,8 @@
         "extra": {
           "token_acc": 0.3125,
           "mean_unique_experts_per_step": 10.05,
-          "mean_step_overlap_rate": 0.0418
+          "mean_step_overlap_rate": 0.0418,
+          "p_reuse_lt_c": 0.2494172494172494
         }
       },
       "holdout_novel": {
@@ -218,25 +225,25 @@
           "dloop": false,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 9405.2412,
-        "ttft_ms": 55.879399998957524,
-        "median_token_ms": 9.27389999924344,
-        "p95_token_ms": 34.59569000151532,
-        "tokens_per_sec": 82.29864487269887,
+        "elapsed_ms": 12005.6042,
+        "ttft_ms": 65.31140000151936,
+        "median_token_ms": 12.980100000277162,
+        "p95_token_ms": 49.49663499828602,
+        "tokens_per_sec": 64.54792094424228,
         "total_tokens": 768,
         "nvme_bytes_per_token": 31397205.333333332,
         "nvme_mb_total": 22996.0,
         "cache_hit_rate": 0.2509446254071661,
         "byte_hit_rate": 0.2509446254071661,
         "peak_vram_mb": 155.69091796875,
-        "peak_ram_mb": 4910.50390625,
+        "peak_ram_mb": 4912.2109375,
         "store_stats": {
           "hits": 1926,
           "misses": 5749,
           "hit_rate": 0.2509446254071661,
           "byte_hit_rate": 0.2509446254071661,
           "nvme_bytes_read": 24113053696,
-          "nvme_io_ms": 3664.8739000000073,
+          "nvme_io_ms": 5018.006100000018,
           "evictions": 5717,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
@@ -246,7 +253,8 @@
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 9.99,
-          "mean_step_overlap_rate": 0.0416
+          "mean_step_overlap_rate": 0.0416,
+          "p_reuse_lt_c": 0.2509446254071661
         }
       }
     },
@@ -260,24 +268,25 @@
           "dloop": true,
           "split": "base_val"
         },
-        "elapsed_ms": 2097.0694,
-        "ttft_ms": 2.244512500055862,
-        "median_token_ms": 2.073212500022237,
-        "p95_token_ms": 3.8836812498175277,
-        "tokens_per_sec": 372.9822171956574,
+        "elapsed_ms": 1947.8325,
+        "ttft_ms": 3.139800000099058,
+        "median_token_ms": 2.4693218747415813,
+        "p95_token_ms": 2.7639374998216226,
+        "tokens_per_sec": 403.8580220284362,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 277.806640625,
-        "peak_ram_mb": 5508.5234375,
+        "peak_vram_mb": 278.369140625,
+        "peak_ram_mb": 5509.67578125,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 54.25,
-          "mean_step_overlap_rate": 0.89
+          "mean_step_overlap_rate": 0.89,
+          "p_reuse_lt_c": 0.0
         }
       },
       "wake_new_high": {
@@ -289,24 +298,25 @@
           "dloop": true,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 2796.344,
-        "ttft_ms": 3.6295249999511725,
-        "median_token_ms": 3.638728124769841,
-        "p95_token_ms": 3.990537499930724,
-        "tokens_per_sec": 279.30427342125296,
+        "elapsed_ms": 1994.4867,
+        "ttft_ms": 2.2197749999577354,
+        "median_token_ms": 2.5021875001129956,
+        "p95_token_ms": 2.987818749716098,
+        "tokens_per_sec": 394.85276514869923,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 277.806640625,
-        "peak_ram_mb": 5508.53125,
+        "peak_vram_mb": 278.369140625,
+        "peak_ram_mb": 5509.68359375,
         "store_stats": {},
         "accuracy": 0.0,
         "extra": {
           "token_acc": 0.25,
           "mean_unique_experts_per_step": 55.28,
-          "mean_step_overlap_rate": 0.8942
+          "mean_step_overlap_rate": 0.8942,
+          "p_reuse_lt_c": 0.0
         }
       },
       "holdout_novel": {
@@ -318,24 +328,25 @@
           "dloop": true,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 1635.3403,
-        "ttft_ms": 3.7005812498591695,
-        "median_token_ms": 1.676203124929998,
-        "p95_token_ms": 3.7197874999037595,
-        "tokens_per_sec": 480.3636653214391,
+        "elapsed_ms": 1866.8117,
+        "ttft_ms": 2.590556250197551,
+        "median_token_ms": 2.268218750032247,
+        "p95_token_ms": 3.058287500152801,
+        "tokens_per_sec": 422.29766884196124,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 277.806640625,
-        "peak_ram_mb": 5508.53125,
+        "peak_vram_mb": 278.369140625,
+        "peak_ram_mb": 5509.68359375,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 54.01,
-          "mean_step_overlap_rate": 0.8806
+          "mean_step_overlap_rate": 0.8806,
+          "p_reuse_lt_c": 0.0
         }
       }
     },
@@ -349,25 +360,25 @@
           "dloop": true,
           "split": "base_val"
         },
-        "elapsed_ms": 7726.0851,
-        "ttft_ms": 26.564975000155755,
-        "median_token_ms": 9.458559375161713,
-        "p95_token_ms": 11.80816249984673,
-        "tokens_per_sec": 99.88643120874708,
+        "elapsed_ms": 8497.6553,
+        "ttft_ms": 12.04230000030293,
+        "median_token_ms": 10.959559375351091,
+        "p95_token_ms": 11.766262500259472,
+        "tokens_per_sec": 90.7971292779325,
         "total_tokens": 768,
         "nvme_bytes_per_token": 47191381.333333336,
         "nvme_mb_total": 34564.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
         "peak_vram_mb": 149.806640625,
-        "peak_ram_mb": 4927.8671875,
+        "peak_ram_mb": 4925.9140625,
         "store_stats": {
           "hits": 0,
           "misses": 8641,
           "hit_rate": 0.0,
           "byte_hit_rate": 0.0,
           "nvme_bytes_read": 36242980864,
-          "nvme_io_ms": 4496.36760000003,
+          "nvme_io_ms": 5064.6613000000125,
           "evictions": 8609,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
@@ -377,7 +388,8 @@
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 54.25,
-          "mean_step_overlap_rate": 0.89
+          "mean_step_overlap_rate": 0.89,
+          "p_reuse_lt_c": 0.0
         }
       },
       "wake_new_high": {
@@ -389,25 +401,25 @@
           "dloop": true,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 7404.3032,
-        "ttft_ms": 12.002712500134294,
-        "median_token_ms": 9.278231250164026,
-        "p95_token_ms": 11.522987500029558,
-        "tokens_per_sec": 104.2510241950312,
+        "elapsed_ms": 8623.8215,
+        "ttft_ms": 11.812981249931909,
+        "median_token_ms": 11.001956249856448,
+        "p95_token_ms": 12.60303124990969,
+        "tokens_per_sec": 89.47857027254523,
         "total_tokens": 768,
         "nvme_bytes_per_token": 47251456.0,
         "nvme_mb_total": 34608.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
         "peak_vram_mb": 149.806640625,
-        "peak_ram_mb": 4927.8828125,
+        "peak_ram_mb": 4926.1484375,
         "store_stats": {
           "hits": 0,
           "misses": 8652,
           "hit_rate": 0.0,
           "byte_hit_rate": 0.0,
           "nvme_bytes_read": 36289118208,
-          "nvme_io_ms": 4236.376999999997,
+          "nvme_io_ms": 5170.257699999992,
           "evictions": 8620,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
@@ -417,7 +429,8 @@
         "extra": {
           "token_acc": 0.25,
           "mean_unique_experts_per_step": 55.28,
-          "mean_step_overlap_rate": 0.8942
+          "mean_step_overlap_rate": 0.8942,
+          "p_reuse_lt_c": 0.0
         }
       },
       "holdout_novel": {
@@ -429,25 +442,25 @@
           "dloop": true,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 7473.8718,
-        "ttft_ms": 9.947374999910608,
-        "median_token_ms": 9.624840624951503,
-        "p95_token_ms": 10.955043749845572,
-        "tokens_per_sec": 103.28142433169127,
+        "elapsed_ms": 10340.3726,
+        "ttft_ms": 13.211556250553258,
+        "median_token_ms": 13.41144375010117,
+        "p95_token_ms": 15.233106249525008,
+        "tokens_per_sec": 74.63543070215601,
         "total_tokens": 768,
         "nvme_bytes_per_token": 47038464.0,
         "nvme_mb_total": 34452.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
         "peak_vram_mb": 149.806640625,
-        "peak_ram_mb": 4927.8828125,
+        "peak_ram_mb": 4926.15625,
         "store_stats": {
           "hits": 0,
           "misses": 8613,
           "hit_rate": 0.0,
           "byte_hit_rate": 0.0,
           "nvme_bytes_read": 36125540352,
-          "nvme_io_ms": 4350.650700000003,
+          "nvme_io_ms": 6362.543100000003,
           "evictions": 8581,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
@@ -457,7 +470,8 @@
         "extra": {
           "token_acc": 1.0,
           "mean_unique_experts_per_step": 54.01,
-          "mean_step_overlap_rate": 0.8806
+          "mean_step_overlap_rate": 0.8806,
+          "p_reuse_lt_c": 0.0
         }
       }
     },
@@ -471,24 +485,25 @@
           "dloop": false,
           "split": "base_val"
         },
-        "elapsed_ms": 4444.3601,
-        "ttft_ms": 21.456800001033116,
-        "median_token_ms": 5.382949999329867,
-        "p95_token_ms": 8.06838500102458,
-        "tokens_per_sec": 175.18681346831394,
+        "elapsed_ms": 5504.7463,
+        "ttft_ms": 18.39079999626847,
+        "median_token_ms": 6.650849998550257,
+        "p95_token_ms": 9.546660002160932,
+        "tokens_per_sec": 141.36849786322506,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 539.22216796875,
-        "peak_ram_mb": 7826.98828125,
+        "peak_vram_mb": 540.72216796875,
+        "peak_ram_mb": 7827.2734375,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 9.44,
-          "mean_step_overlap_rate": 0.131
+          "mean_unique_experts_per_step": 9.25,
+          "mean_step_overlap_rate": 0.1649,
+          "p_reuse_lt_c": 0.6784859997185874
         }
       },
       "wake_new_high": {
@@ -500,24 +515,25 @@
           "dloop": false,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 4409.9409,
-        "ttft_ms": 9.397800000442658,
-        "median_token_ms": 5.384999998568674,
-        "p95_token_ms": 7.870470001034846,
-        "tokens_per_sec": 176.5656910951028,
+        "elapsed_ms": 6389.3993,
+        "ttft_ms": 12.270600003830623,
+        "median_token_ms": 7.978649999131449,
+        "p95_token_ms": 11.474884996277977,
+        "tokens_per_sec": 121.97086430208533,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 539.22216796875,
-        "peak_ram_mb": 7689.59765625,
+        "peak_vram_mb": 540.72216796875,
+        "peak_ram_mb": 7690.15234375,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 9.31,
-          "mean_step_overlap_rate": 0.1481
+          "mean_unique_experts_per_step": 9.48,
+          "mean_step_overlap_rate": 0.154,
+          "p_reuse_lt_c": 0.6333058758923669
         }
       },
       "holdout_novel": {
@@ -529,24 +545,25 @@
           "dloop": false,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 4407.3724,
-        "ttft_ms": 9.301099998992868,
-        "median_token_ms": 5.371499999455409,
-        "p95_token_ms": 8.005040000170993,
-        "tokens_per_sec": 176.66535041680999,
+        "elapsed_ms": 6561.4534,
+        "ttft_ms": 13.430899998638779,
+        "median_token_ms": 8.160249999491498,
+        "p95_token_ms": 11.231114999827694,
+        "tokens_per_sec": 118.82007764234268,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 539.22216796875,
-        "peak_ram_mb": 7689.59765625,
+        "peak_vram_mb": 540.72216796875,
+        "peak_ram_mb": 7690.1875,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 9.44,
-          "mean_step_overlap_rate": 0.1425
+          "mean_unique_experts_per_step": 9.26,
+          "mean_step_overlap_rate": 0.1694,
+          "p_reuse_lt_c": 0.6790939786156444
         }
       }
     },
@@ -560,26 +577,26 @@
           "dloop": false,
           "split": "base_val"
         },
-        "elapsed_ms": 7541.8627,
-        "ttft_ms": 173.45720000230358,
-        "median_token_ms": 7.7846499989391305,
-        "p95_token_ms": 22.138740000809772,
-        "tokens_per_sec": 102.79794042215343,
+        "elapsed_ms": 9344.2521,
+        "ttft_ms": 208.63809999718796,
+        "median_token_ms": 9.993300001951866,
+        "p95_token_ms": 25.437640000018288,
+        "tokens_per_sec": 83.07271522351448,
         "total_tokens": 768,
-        "nvme_bytes_per_token": 16067242.666666666,
-        "nvme_mb_total": 11768.0,
-        "cache_hit_rate": 0.5940389126535118,
-        "byte_hit_rate": 0.5940389126535118,
+        "nvme_bytes_per_token": 12479146.666666666,
+        "nvme_mb_total": 9140.0,
+        "cache_hit_rate": 0.6784859997185874,
+        "byte_hit_rate": 0.6784859997185874,
         "peak_vram_mb": 156.09716796875,
-        "peak_ram_mb": 6659.03125,
+        "peak_ram_mb": 6657.5703125,
         "store_stats": {
-          "hits": 4305,
-          "misses": 2942,
-          "hit_rate": 0.5940389126535118,
-          "byte_hit_rate": 0.5940389126535118,
-          "nvme_bytes_read": 12339642368,
-          "nvme_io_ms": 2078.4908000000037,
-          "evictions": 2910,
+          "hits": 4822,
+          "misses": 2285,
+          "hit_rate": 0.6784859997185874,
+          "byte_hit_rate": 0.6784859997185874,
+          "nvme_bytes_read": 9583984640,
+          "nvme_io_ms": 2253.3499000000024,
+          "evictions": 2253,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
           "total_store_bytes": 536870912
@@ -587,8 +604,9 @@
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 9.44,
-          "mean_step_overlap_rate": 0.131
+          "mean_unique_experts_per_step": 9.25,
+          "mean_step_overlap_rate": 0.1649,
+          "p_reuse_lt_c": 0.6784859997185874
         }
       },
       "wake_new_high": {
@@ -600,26 +618,26 @@
           "dloop": false,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 6973.9625,
-        "ttft_ms": 44.68569999880856,
-        "median_token_ms": 7.561550000900752,
-        "p95_token_ms": 19.251665001320358,
-        "tokens_per_sec": 111.21642721153482,
+        "elapsed_ms": 8524.2688,
+        "ttft_ms": 52.0025000005262,
+        "median_token_ms": 9.444949999306118,
+        "p95_token_ms": 25.079834997086433,
+        "tokens_per_sec": 91.03151579781353,
         "total_tokens": 768,
-        "nvme_bytes_per_token": 15220736.0,
-        "nvme_mb_total": 11148.0,
-        "cache_hit_rate": 0.6103187919463087,
-        "byte_hit_rate": 0.6103187919463087,
+        "nvme_bytes_per_token": 14587221.333333334,
+        "nvme_mb_total": 10684.0,
+        "cache_hit_rate": 0.6333058758923669,
+        "byte_hit_rate": 0.6333058758923669,
         "peak_vram_mb": 156.09716796875,
-        "peak_ram_mb": 6659.0703125,
+        "peak_ram_mb": 6657.5703125,
         "store_stats": {
-          "hits": 4365,
-          "misses": 2787,
-          "hit_rate": 0.6103187919463087,
-          "byte_hit_rate": 0.6103187919463087,
-          "nvme_bytes_read": 11689525248,
-          "nvme_io_ms": 1551.8184000000006,
-          "evictions": 2755,
+          "hits": 4613,
+          "misses": 2671,
+          "hit_rate": 0.6333058758923669,
+          "byte_hit_rate": 0.6333058758923669,
+          "nvme_bytes_read": 11202985984,
+          "nvme_io_ms": 1848.5396000000019,
+          "evictions": 2639,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
           "total_store_bytes": 536870912
@@ -627,8 +645,9 @@
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 9.31,
-          "mean_step_overlap_rate": 0.1481
+          "mean_unique_experts_per_step": 9.48,
+          "mean_step_overlap_rate": 0.154,
+          "p_reuse_lt_c": 0.6333058758923669
         }
       },
       "holdout_novel": {
@@ -640,26 +659,26 @@
           "dloop": false,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 7266.1492,
-        "ttft_ms": 40.89930000191089,
-        "median_token_ms": 7.619699999850127,
-        "p95_token_ms": 21.588435000921887,
-        "tokens_per_sec": 106.71401804734127,
+        "elapsed_ms": 8167.6815,
+        "ttft_ms": 38.55670000484679,
+        "median_token_ms": 8.902900000975933,
+        "p95_token_ms": 21.625924996988026,
+        "tokens_per_sec": 94.97792826579493,
         "total_tokens": 768,
-        "nvme_bytes_per_token": 15024128.0,
-        "nvme_mb_total": 11004.0,
-        "cache_hit_rate": 0.620551724137931,
-        "byte_hit_rate": 0.620551724137931,
+        "nvme_bytes_per_token": 12457301.333333334,
+        "nvme_mb_total": 9124.0,
+        "cache_hit_rate": 0.6790939786156444,
+        "byte_hit_rate": 0.6790939786156444,
         "peak_vram_mb": 156.09716796875,
-        "peak_ram_mb": 6659.08203125,
+        "peak_ram_mb": 6657.5703125,
         "store_stats": {
-          "hits": 4499,
-          "misses": 2751,
-          "hit_rate": 0.620551724137931,
-          "byte_hit_rate": 0.620551724137931,
-          "nvme_bytes_read": 11538530304,
-          "nvme_io_ms": 1576.281200000002,
-          "evictions": 2719,
+          "hits": 4827,
+          "misses": 2281,
+          "hit_rate": 0.6790939786156444,
+          "byte_hit_rate": 0.6790939786156444,
+          "nvme_bytes_read": 9567207424,
+          "nvme_io_ms": 1802.0535999999988,
+          "evictions": 2249,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
           "total_store_bytes": 536870912
@@ -667,8 +686,9 @@
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 9.44,
-          "mean_step_overlap_rate": 0.1425
+          "mean_unique_experts_per_step": 9.26,
+          "mean_step_overlap_rate": 0.1694,
+          "p_reuse_lt_c": 0.6790939786156444
         }
       }
     },
@@ -682,24 +702,25 @@
           "dloop": true,
           "split": "base_val"
         },
-        "elapsed_ms": 1403.5158,
-        "ttft_ms": 2.121568750226288,
-        "median_token_ms": 1.6505281248555548,
-        "p95_token_ms": 2.2982687498824816,
-        "tokens_per_sec": 561.1812924686424,
+        "elapsed_ms": 1640.2923,
+        "ttft_ms": 2.995349999764585,
+        "median_token_ms": 1.9841937501041684,
+        "p95_token_ms": 2.54594999978508,
+        "tokens_per_sec": 482.57926552654567,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 278.041015625,
-        "peak_ram_mb": 7325.6328125,
+        "peak_vram_mb": 278.587890625,
+        "peak_ram_mb": 7324.69140625,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 36.9,
-          "mean_step_overlap_rate": 0.8729
+          "mean_unique_experts_per_step": 36.22,
+          "mean_step_overlap_rate": 0.8709,
+          "p_reuse_lt_c": 0.6100314640014807
         }
       },
       "wake_new_high": {
@@ -711,24 +732,25 @@
           "dloop": true,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 1085.8004,
-        "ttft_ms": 1.4822937500866828,
-        "median_token_ms": 1.368490625168306,
-        "p95_token_ms": 1.4610812499995518,
-        "tokens_per_sec": 729.3482617923994,
+        "elapsed_ms": 1520.5426,
+        "ttft_ms": 2.104893750129122,
+        "median_token_ms": 1.8853687499813532,
+        "p95_token_ms": 2.261268749862211,
+        "tokens_per_sec": 520.1597107025144,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 278.025390625,
-        "peak_ram_mb": 7325.6328125,
+        "peak_vram_mb": 278.587890625,
+        "peak_ram_mb": 7324.75390625,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 31.06,
-          "mean_step_overlap_rate": 0.8259
+          "mean_unique_experts_per_step": 32.0,
+          "mean_step_overlap_rate": 0.8502,
+          "p_reuse_lt_c": 0.8230552196694881
         }
       },
       "holdout_novel": {
@@ -740,24 +762,25 @@
           "dloop": true,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 1239.202,
-        "ttft_ms": 1.6008249999686086,
-        "median_token_ms": 1.4697999999953026,
-        "p95_token_ms": 2.1815000000060536,
-        "tokens_per_sec": 637.4437443495509,
+        "elapsed_ms": 1490.7723,
+        "ttft_ms": 1.779049999640847,
+        "median_token_ms": 1.8406625001716748,
+        "p95_token_ms": 2.2852312499708205,
+        "tokens_per_sec": 530.1693269788116,
         "total_tokens": 768,
         "nvme_bytes_per_token": 0.0,
         "nvme_mb_total": 0.0,
         "cache_hit_rate": 0.0,
         "byte_hit_rate": 0.0,
-        "peak_vram_mb": 278.025390625,
-        "peak_ram_mb": 7325.6328125,
+        "peak_vram_mb": 278.587890625,
+        "peak_ram_mb": 7324.75390625,
         "store_stats": {},
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 36.22,
-          "mean_step_overlap_rate": 0.8761
+          "mean_unique_experts_per_step": 36.06,
+          "mean_step_overlap_rate": 0.8662,
+          "p_reuse_lt_c": 0.6182935916542474
         }
       }
     },
@@ -771,26 +794,26 @@
           "dloop": true,
           "split": "base_val"
         },
-        "elapsed_ms": 3600.2501,
-        "ttft_ms": 19.28013749989077,
-        "median_token_ms": 4.243781249783751,
-        "p95_token_ms": 6.582781250244807,
-        "tokens_per_sec": 215.60953517377985,
+        "elapsed_ms": 3614.6533,
+        "ttft_ms": 22.72863124971991,
+        "median_token_ms": 4.138493750133421,
+        "p95_token_ms": 6.662693750058679,
+        "tokens_per_sec": 215.15023523820093,
         "total_tokens": 768,
-        "nvme_bytes_per_token": 13347498.666666666,
-        "nvme_mb_total": 9776.0,
-        "cache_hit_rate": 0.5667434851976599,
-        "byte_hit_rate": 0.5667434851976599,
-        "peak_vram_mb": 150.041015625,
-        "peak_ram_mb": 6681.7890625,
+        "nvme_bytes_per_token": 11507029.333333334,
+        "nvme_mb_total": 8428.0,
+        "cache_hit_rate": 0.6100314640014807,
+        "byte_hit_rate": 0.6100314640014807,
+        "peak_vram_mb": 150.04296875,
+        "peak_ram_mb": 6680.79296875,
         "store_stats": {
-          "hits": 3197,
-          "misses": 2444,
-          "hit_rate": 0.5667434851976599,
-          "byte_hit_rate": 0.5667434851976599,
-          "nvme_bytes_read": 10250878976,
-          "nvme_io_ms": 1539.9062000000015,
-          "evictions": 2412,
+          "hits": 3296,
+          "misses": 2107,
+          "hit_rate": 0.6100314640014807,
+          "byte_hit_rate": 0.6100314640014807,
+          "nvme_bytes_read": 8837398528,
+          "nvme_io_ms": 1598.1819000000007,
+          "evictions": 2075,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
           "total_store_bytes": 268435456
@@ -798,8 +821,9 @@
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 36.9,
-          "mean_step_overlap_rate": 0.8729
+          "mean_unique_experts_per_step": 36.22,
+          "mean_step_overlap_rate": 0.8709,
+          "p_reuse_lt_c": 0.6100314640014807
         }
       },
       "wake_new_high": {
@@ -811,26 +835,26 @@
           "dloop": true,
           "split": "wake_new_high"
         },
-        "elapsed_ms": 1801.4141,
-        "ttft_ms": 4.7718124999391875,
-        "median_token_ms": 1.9459999999753563,
-        "p95_token_ms": 4.481612500057963,
-        "tokens_per_sec": 434.8710403499018,
+        "elapsed_ms": 2345.3798,
+        "ttft_ms": 3.9600625004823087,
+        "median_token_ms": 3.0924406248686864,
+        "p95_token_ms": 4.535049999958574,
+        "tokens_per_sec": 333.8745608093996,
         "total_tokens": 768,
-        "nvme_bytes_per_token": 3915776.0,
-        "nvme_mb_total": 2868.0,
-        "cache_hit_rate": 0.8526510480887793,
-        "byte_hit_rate": 0.8526510480887793,
+        "nvme_bytes_per_token": 4795050.666666667,
+        "nvme_mb_total": 3512.0,
+        "cache_hit_rate": 0.8230552196694881,
+        "byte_hit_rate": 0.8230552196694881,
         "peak_vram_mb": 150.025390625,
-        "peak_ram_mb": 6681.80859375,
+        "peak_ram_mb": 6680.8046875,
         "store_stats": {
-          "hits": 4149,
-          "misses": 717,
-          "hit_rate": 0.8526510480887793,
-          "byte_hit_rate": 0.8526510480887793,
-          "nvme_bytes_read": 3007315968,
-          "nvme_io_ms": 402.54150000000016,
-          "evictions": 685,
+          "hits": 4084,
+          "misses": 878,
+          "hit_rate": 0.8230552196694881,
+          "byte_hit_rate": 0.8230552196694881,
+          "nvme_bytes_read": 3682598912,
+          "nvme_io_ms": 592.0661000000007,
+          "evictions": 846,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
           "total_store_bytes": 268435456
@@ -838,8 +862,9 @@
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 31.06,
-          "mean_step_overlap_rate": 0.8259
+          "mean_unique_experts_per_step": 32.0,
+          "mean_step_overlap_rate": 0.8502,
+          "p_reuse_lt_c": 0.8230552196694881
         }
       },
       "holdout_novel": {
@@ -851,26 +876,26 @@
           "dloop": true,
           "split": "holdout_novel"
         },
-        "elapsed_ms": 2860.5424,
-        "ttft_ms": 6.475406249819571,
-        "median_token_ms": 3.5933062498543222,
-        "p95_token_ms": 5.32621249976728,
-        "tokens_per_sec": 271.90062145711295,
+        "elapsed_ms": 3524.3113,
+        "ttft_ms": 5.650631249864091,
+        "median_token_ms": 4.352762500275276,
+        "p95_token_ms": 5.839124999511114,
+        "tokens_per_sec": 221.0746108672974,
         "total_tokens": 768,
-        "nvme_bytes_per_token": 12271616.0,
-        "nvme_mb_total": 8988.0,
-        "cache_hit_rate": 0.5975282106394412,
-        "byte_hit_rate": 0.5975282106394412,
-        "peak_vram_mb": 150.025390625,
-        "peak_ram_mb": 6681.8125,
+        "nvme_bytes_per_token": 11190272.0,
+        "nvme_mb_total": 8196.0,
+        "cache_hit_rate": 0.6182935916542474,
+        "byte_hit_rate": 0.6182935916542474,
+        "peak_vram_mb": 150.033203125,
+        "peak_ram_mb": 6680.8125,
         "store_stats": {
-          "hits": 3336,
-          "misses": 2247,
-          "hit_rate": 0.5975282106394412,
-          "byte_hit_rate": 0.5975282106394412,
-          "nvme_bytes_read": 9424601088,
-          "nvme_io_ms": 1161.3342000000023,
-          "evictions": 2215,
+          "hits": 3319,
+          "misses": 2049,
+          "hit_rate": 0.6182935916542474,
+          "byte_hit_rate": 0.6182935916542474,
+          "nvme_bytes_read": 8594128896,
+          "nvme_io_ms": 1359.5287999999994,
+          "evictions": 2017,
           "vram_cached_experts": 32,
           "max_vram_experts": 32,
           "total_store_bytes": 268435456
@@ -878,8 +903,9 @@
         "accuracy": 1.0,
         "extra": {
           "token_acc": 1.0,
-          "mean_unique_experts_per_step": 36.22,
-          "mean_step_overlap_rate": 0.8761
+          "mean_unique_experts_per_step": 36.06,
+          "mean_step_overlap_rate": 0.8662,
+          "p_reuse_lt_c": 0.6182935916542474
         }
       }
     }

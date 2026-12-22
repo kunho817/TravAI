@@ -7,6 +7,8 @@ import json
 import random
 import sys
 import time
+from collections.abc import Iterable, Iterator
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +35,8 @@ from travai.telemetry import TelemetryTracker, save_report
 PROMPT_LEN = 6
 TARGET_LEN = 16
 SEQ_LEN = PROMPT_LEN + TARGET_LEN
+CACHE_SLOTS = 32
+EVAL_SPLITS = ("base_val", "wake_new_high", "holdout_novel")
 
 
 def _make_sequence(task_code: int, domain: int, pair: int) -> list[int]:
@@ -142,6 +146,36 @@ def pretrain_model(
     }
 
 
+def _p_reuse_lt_c(accesses: Iterable[tuple[int, int]], c: int = CACHE_SLOTS) -> float:
+    """The zero-based position in the global MRU stack is the exact reuse distance."""
+    stack: list[tuple[int, int]] = []
+    below = total = 0
+    for key in accesses:
+        total += 1
+        try:
+            distance = stack.index(key)
+        except ValueError:
+            pass  # Cold access: infinite distance, still counted in total.
+        else:
+            below += distance < c
+            stack.pop(distance)
+        stack.insert(0, key)
+    return below / total if total else 0.0
+
+
+def _resident_accesses(
+    routes: list[tuple[int, torch.Tensor]], top_k: int,
+) -> Iterator[tuple[int, int]]:
+    """Mirror TieredMoELayer dispatch for each invocation, including shared loops."""
+    for layer, scores in routes:
+        ids = scores.float().topk(top_k, dim=-1).indices.flatten().tolist()
+        # Single-token AR preserves rank. Prefill and diffusion group by expert ID.
+        if scores.size(0) > 1:
+            ids = sorted(set(ids))
+        for expert in ids:
+            yield layer, expert
+
+
 def evaluate_suite(
     *,
     label: str,
@@ -156,7 +190,7 @@ def evaluate_suite(
     model.eval()
     split_results: dict[str, dict[str, Any]] = {}
 
-    for split_name in ("base_val", "wake_new_high", "holdout_novel"):
+    for split_name in EVAL_SPLITS:
         seqs = datasets[split_name]
         if store is not None:
             store.clear_vram_cache()
@@ -175,7 +209,18 @@ def evaluate_suite(
         eu_list: list[float] = []
         ov_list: list[float] = []
 
-        with torch.no_grad():
+        # Keep raw resident router outputs in execution order. Defer top-k and
+        # host transfers until after timing, without merging recurrent passes.
+        routes: list[tuple[int, torch.Tensor]] = []
+
+        def capture(router: torch.nn.Module, _args: tuple, scores: torch.Tensor) -> None:
+            routes.append((layers[router], scores))
+
+        with torch.no_grad(), ExitStack() as hooks:
+            if store is None:
+                layers = {block.moe.router: block.moe.layer_idx for block in model.blocks}
+                for router in layers:
+                    hooks.enter_context(router.register_forward_hook(capture))
             for seq in seqs:
                 prompt = torch.tensor([seq[:PROMPT_LEN]], dtype=torch.long, device=device)
                 target = seq[PROMPT_LEN:]
@@ -222,19 +267,60 @@ def evaluate_suite(
                 "mean_step_overlap_rate": round(sum(ov_list) / max(1, len(ov_list)), 4),
             },
         )
+        if store is None:
+            if seqs and not routes:
+                raise RuntimeError(f"Empty resident routing trace for {label}/{split_name}")
+            accesses = _resident_accesses(routes, model.config.top_k)
+        else:
+            if (seqs and not store.io_trace) or len(store.io_trace) != store.hit_count + store.miss_count:
+                raise RuntimeError(f"Incomplete expert trace for {label}/{split_name}")
+            accesses = ((row[1], row[2]) for row in store.io_trace)
+        rep["extra"]["p_reuse_lt_c"] = _p_reuse_lt_c(accesses)
+        routes.clear()
         split_results[split_name] = rep
 
     return split_results
 
 
-def run_sleep_consolidation_p4(
+@torch.no_grad()
+def _wake_train_hot_experts(
     model: LoopedBlockDiffusionMoE,
-    datasets: dict[str, list[list[int]]],
-    io_trace: list[Any],
+    store: NVMeExpertStore,
+    wake_train: list[list[int]],
     device: torch.device,
     *,
     is_diffusion: bool,
     hot_per_layer: int,
+) -> dict[int, list[int]]:
+    """Freeze Sleep targets from a dedicated cold pass before any split evaluation."""
+    model.eval()
+    store.clear_vram_cache()
+    store.reset_stats()
+    for seq in wake_train:
+        prompt = torch.tensor([seq[:PROMPT_LEN]], dtype=torch.long, device=device)
+        if is_diffusion:
+            model.generate_block_diffusion(
+                prompt, block_size=TARGET_LEN, denoise_steps=2, mask_id=int(SpecialTokens.MASK)
+            )
+        else:
+            model.generate_ar(prompt, max_new_tokens=TARGET_LEN)
+    if not store.io_trace or len(store.io_trace) != store.hit_count + store.miss_count:
+        raise RuntimeError("Empty or incomplete wake_train routing trace")
+    return select_hot_experts_from_trace(
+        store.io_trace,
+        n_layers=len(model.blocks),
+        num_experts=model.config.num_experts,
+        hot_per_layer=hot_per_layer,
+    )
+
+
+def run_sleep_consolidation_p4(
+    model: LoopedBlockDiffusionMoE,
+    datasets: dict[str, list[list[int]]],
+    hot_experts: dict[int, list[int]],
+    device: torch.device,
+    *,
+    is_diffusion: bool,
     steps: int = 160,
     batch_size: int = 32,
     lr: float = 2.5e-3,
@@ -252,12 +338,7 @@ def run_sleep_consolidation_p4(
             p.requires_grad = True
 
     pre_snap = snapshot_sleep_state(model)
-    hot_experts = select_hot_experts_from_trace(
-        io_trace,
-        n_layers=len(model.blocks),
-        num_experts=model.config.num_experts,
-        hot_per_layer=hot_per_layer,
-    )
+    hot_per_layer = len(hot_experts[0])
 
     trainable = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(trainable, lr=lr, weight_decay=0.0)
@@ -334,7 +415,7 @@ def make_nvme_copy(
     base_model: LoopedBlockDiffusionMoE,
     store_subdir: Path,
     device: torch.device,
-    cache_slots: int = 32,
+    cache_slots: int = CACHE_SLOTS,
 ) -> tuple[LoopedBlockDiffusionMoE, NVMeExpertStore]:
     m = copy.deepcopy(base_model).half().to(device)
     scfg = StorageConfig(
@@ -356,6 +437,11 @@ def main() -> None:
     print(f"=== TravAI Phase 4: 2^3=8 Factorial Experiment | {torch.cuda.get_device_name(0) if device.type == 'cuda' else 'CPU'} | c=32 LRU ===", flush=True)
 
     datasets = build_phase4_datasets(seed=2026)
+    wake_train = datasets["wake_new_train"]
+    train_prompts = {tuple(seq[:PROMPT_LEN]) for seq in wake_train}
+    for split in EVAL_SPLITS:
+        if not train_prompts.isdisjoint(tuple(seq[:PROMPT_LEN]) for seq in datasets[split]):
+            raise ValueError(f"wake_train overlaps evaluation split {split}")
 
     # 1. Pretrain Base AR_4L_1Loop (128 experts = 512 MiB) & Base dLoop_2L_2Loop (64 experts = 256 MiB)
     ar_cfg = ModelConfig(
@@ -394,14 +480,16 @@ def main() -> None:
     )
     del m_a
 
-    # C: No Sleep | NVMe c=32/128 | AR_4L (also captures Wake 1 I/O trace for AR Sleep)
-    m_c, store_c = make_nvme_copy(ar_base, DATA_DIR / "experts" / "p4_ar_c", device, cache_slots=32)
+    # C: No Sleep | NVMe c=32/128 | AR_4L
+    m_c, store_c = make_nvme_copy(ar_base, DATA_DIR / "experts" / "p4_ar_c", device)
+    ar_hot = _wake_train_hot_experts(
+        m_c, store_c, wake_train, device, is_diffusion=False, hot_per_layer=6
+    )
     results["C"] = evaluate_suite(
         label="C_AR_NVMe_NoSleep", model=m_c, datasets=datasets, device=device,
         is_diffusion=False, store=store_c,
         config_meta={"exp": "C", "sleep": False, "ssd": True, "dloop": False},
     )
-    ar_trace = list(getattr(store_c, "io_trace", []))
     del m_c, store_c
 
     # D: No Sleep | All-VRAM | dLoop_2L_2Loop
@@ -413,20 +501,22 @@ def main() -> None:
     )
     del m_d
 
-    # G: No Sleep | NVMe c=32/64 | dLoop_2L_2Loop (captures Wake 1 I/O trace for dLoop Sleep)
-    m_g, store_g = make_nvme_copy(dloop_base, DATA_DIR / "experts" / "p4_dloop_g", device, cache_slots=32)
+    # G: No Sleep | NVMe c=32/64 | dLoop_2L_2Loop
+    m_g, store_g = make_nvme_copy(dloop_base, DATA_DIR / "experts" / "p4_dloop_g", device)
+    dloop_hot = _wake_train_hot_experts(
+        m_g, store_g, wake_train, device, is_diffusion=True, hot_per_layer=10
+    )
     results["G"] = evaluate_suite(
         label="G_dLoop_NVMe_NoSleep", model=m_g, datasets=datasets, device=device,
         is_diffusion=True, denoise_steps=2, store=store_g,
         config_meta={"exp": "G", "sleep": False, "ssd": True, "dloop": True},
     )
-    dloop_trace = list(getattr(store_g, "io_trace", []))
     del m_g, store_g
 
     # Sleep Phase for AR (4 layers x 6 hot = 24 <= 32 slots)
     ar_slept = copy.deepcopy(ar_base)
     ar_sleep_info = run_sleep_consolidation_p4(
-        ar_slept, datasets, ar_trace, device, is_diffusion=False, hot_per_layer=6, steps=220, batch_size=64, lr=2e-3, lambda_io=0.35
+        ar_slept, datasets, ar_hot, device, is_diffusion=False, steps=220, batch_size=64, lr=2e-3, lambda_io=0.35
     )
     print(f"[Sleep AR_4L_1Loop]    {ar_sleep_info}", flush=True)
     ar_slept = ar_slept.cpu()
@@ -437,7 +527,7 @@ def main() -> None:
     # Sleep Phase for dLoop (2 shared layers x 10 hot = 20 <= 32 slots -> breaks E[U]=55 thrashing!)
     dloop_slept = copy.deepcopy(dloop_base)
     dloop_sleep_info = run_sleep_consolidation_p4(
-        dloop_slept, datasets, dloop_trace, device, is_diffusion=True, hot_per_layer=10, steps=220, batch_size=64, lr=2e-3, lambda_io=0.45
+        dloop_slept, datasets, dloop_hot, device, is_diffusion=True, steps=220, batch_size=64, lr=2e-3, lambda_io=0.45
     )
     print(f"[Sleep dLoop_2L_2Loop] {dloop_sleep_info}", flush=True)
     dloop_slept = dloop_slept.cpu()
@@ -455,7 +545,7 @@ def main() -> None:
     del m_b
 
     # E: Sleep | NVMe c=32/128 | AR_4L
-    m_e, store_e = make_nvme_copy(ar_slept, DATA_DIR / "experts" / "p4_ar_e", device, cache_slots=32)
+    m_e, store_e = make_nvme_copy(ar_slept, DATA_DIR / "experts" / "p4_ar_e", device)
     results["E"] = evaluate_suite(
         label="E_AR_NVMe_Sleep", model=m_e, datasets=datasets, device=device,
         is_diffusion=False, store=store_e,
@@ -473,7 +563,7 @@ def main() -> None:
     del m_f
 
     # H: Sleep | NVMe c=32/64 | dLoop_2L_2Loop  <-- FULL 3-PILLAR INTEGRATED SYSTEM
-    m_h, store_h = make_nvme_copy(dloop_slept, DATA_DIR / "experts" / "p4_dloop_h", device, cache_slots=32)
+    m_h, store_h = make_nvme_copy(dloop_slept, DATA_DIR / "experts" / "p4_dloop_h", device)
     results["H"] = evaluate_suite(
         label="H_dLoop_NVMe_Sleep", model=m_h, datasets=datasets, device=device,
         is_diffusion=True, denoise_steps=2, store=store_h,
@@ -496,7 +586,7 @@ def main() -> None:
     header = (
         f"{'Exp':3s} {'Slp':3s} {'SSD':3s} {'dLp':3s} | "
         f"{'BaseEM':6s} {'NewEM':6s} {'HoldEM':6s} | "
-        f"{'E[U]':6s} {'Ovlp%':6s} {'Hit%':6s} | "
+        f"{'E[U]':6s} {'Ovlp%':6s} {'D<32%':6s} {'Hit%':6s} | "
         f"{'MiB/tok':8s} {'tok/s':7s} {'p95ms':6s} {'VRAM':6s}"
     )
     print(header, flush=True)
@@ -512,7 +602,8 @@ def main() -> None:
         print(
             f"{k:3s} {slp:3s} {ssd:3s} {dlp:3s} | "
             f"{b.get('accuracy',0)*100:5.1f}% {w.get('accuracy',0)*100:5.1f}% {h.get('accuracy',0)*100:5.1f}% | "
-            f"{ext.get('mean_unique_experts_per_step',0):6.2f} {ext.get('mean_step_overlap_rate',0)*100:5.1f}% {hit:5.1f}% | "
+            f"{ext.get('mean_unique_experts_per_step',0):6.2f} {ext.get('mean_step_overlap_rate',0)*100:5.1f}% "
+            f"{ext['p_reuse_lt_c']*100:5.1f}% {hit:5.1f}% | "
             f"{nvme_mib:8.2f} {w.get('tokens_per_sec',0):7.1f} {w.get('p95_token_ms',0):6.2f} {w.get('peak_vram_mb',0):6.1f}",
             flush=True,
         )
@@ -522,6 +613,8 @@ def main() -> None:
     save_report(
         {
             "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
+            "trace_source": "wake_train_only",
+            "holdout_isolated": True,
             "pretrain": {"ar": ar_train, "dloop": dloop_train},
             "sleep": {"ar": ar_sleep_info, "dloop": dloop_sleep_info},
             "experiments": results,
