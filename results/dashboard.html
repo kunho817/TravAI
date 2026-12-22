@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TravAI — 3-Pillar AI Architecture Empirical Dashboard (Phase 0–9)</title>
+  <title>TravAI — 3-Pillar AI Architecture Empirical Dashboard (Phase 0–15B)</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -298,7 +298,7 @@
     <header>
       <div>
         <h1>TravAI — 3-Pillar AI Architecture Empirical Dashboard</h1>
-        <div class="sub">Sleep Consolidation × NVMe Tiered MoE × Looped Block Diffusion / LoopD (Phase 0–9 실측 결과)</div>
+        <div class="sub">Sleep Consolidation × Tiered MoE × LoopD / TurboOLMoE (Phase 0–15B 실측 결과 · 4.9 → 34.7 tok/s)</div>
       </div>
       <div class="hw-pills">
         <span class="pill">GPU: <strong>RTX 3080 Ti (12GB)</strong></span>
@@ -318,6 +318,7 @@
       <button class="tab-btn" data-tab="p7">Phase 7: Async Prefetch</button>
       <button class="tab-btn" data-tab="p8">Phase 8B: RAG vs Sleep Router</button>
       <button class="tab-btn" data-tab="p9">Phase 9: LoopD 무손실 가속</button>
+      <button class="tab-btn" data-tab="p15">Phase 14–15B: 6.9B 실측 34.7 tok/s</button>
     </div>
 
     <!-- PHASE 4 -->
@@ -670,6 +671,44 @@
         <div class="bar-list" id="p9-bars"></div>
         <div class="callout" style="border-left-color:var(--green);background:rgba(52,211,153,0.08)">
           <strong>핵심 발견:</strong> 단일 Weight-Tied 모델(추가 Draft 모델 VRAM 0 MiB)에서 Sleep Consolidation은 <strong>New PPL 24.5× 개선(15,405→629)</strong>, <strong>Base PPL 보존(102.8→111.0)</strong>, <strong>E[U] 62.9→28.3(≤32)</strong> 압축, 그리고 <strong>1-Loop 초안 채택률 4.4× 상승</strong>을 동시에 이끌어내어 AR과 100.0% 동일한 출력을 내면서 +25.9% 더 빠르게 생성합니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 14-15B: 6.9B SPEED BREAKTHROUGH -->
+    <section class="panel" id="tab-p15">
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-label">6.9B 실측 최고 속도 (Code Editing)</div>
+          <div class="kpi-val" style="color:var(--green)">34.66 tok/s</div>
+          <div class="kpi-delta">Phase 12A(4.90) 대비 7.07× · 100.00% 무손실 일치</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Hybrid Parallel LoopD (전체 평균)</div>
+          <div class="kpi-val" style="color:var(--cyan)">30.66 tok/s</div>
+          <div class="kpi-delta">TurboAR(27.84) 대비 +10% · Coding 33.95 t/s (+16%)</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">INT8 가중치 품질 보존 (vs BF16)</div>
+          <div class="kpi-val" style="color:var(--blue)">0.99996</div>
+          <div class="kpi-delta">1,024 전문가 평균 코사인 · Top-1 98.44% · VRAM 7.85 GB</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">TTFT 단축 (Phase 12A → 15B)</div>
+          <div class="kpi-val" style="color:var(--purple)">1859 → 124 ms</div>
+          <div class="kpi-delta">-93.3% 응답 지연 · O(1) Sleep 캐시 역전 해결 (+4.9%)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Phase 12A → 15B: 실제 6.9B 사전학습 MoE (OLMoE-1B-7B) 속도 진화 (RTX 3080 Ti 12 GB)</h2>
+            <div class="card-note">동결 OLMoE-1B-7B-0125-Instruct (13.8 GB BF16) · 26 MB VRAM 상주 Parallel Diffusion 초안 헤드 + Abstaining Auto-K</div>
+          </div>
+        </div>
+        <div class="bar-list" id="p15-bars"></div>
+        <div class="callout" style="border-left-color:var(--green);background:rgba(52,211,153,0.08)">
+          <strong>야간 집중 최적화 성과:</strong> 순수 PyTorch INT4 역양자화 병목(86–91%)을 <strong>INT8 L2 단일 GPU 경로(`TurboOLMoE`, 7.85 GB VRAM)</strong>로 제거해 기준 AR 속도를 <code>4.90 → 27.84 tok/s (5.68×)</code>로 끌어올렸고, 그 위에 26 MB VRAM 상주 <strong>Hybrid Parallel LoopD</strong>를 얹어 <strong>전체 `30.66 tok/s` (+10%), 코딩 `33.95 tok/s` (+16%), 코드 편집 `33.79–34.66 tok/s` (+23~26%, 100.00% 무손실 일치)</strong>를 달성했습니다!
         </div>
       </div>
     </section>
@@ -1060,6 +1099,24 @@
         </div>`).join("");
     }
 
+    function drawP15() {
+      const rows = [
+        { label: "P12A · BF16 RAM c=256",       val: 4.90,  max: 38, txt: "4.90 t/s · 4.01 GB · TTFT 1859 ms", col: "#64748b" },
+        { label: "P12B · INT4 RAM c=768",       val: 7.39,  max: 38, txt: "7.39 t/s (1.51×) · Hit 93.2% · 3.35 GB", col: "#fbbf24" },
+        { label: "P14A · FastOLMoE INT4 BMM",   val: 22.35, max: 38, txt: "22.35 t/s (4.56×) · O(1) Sleep +4.9%", col: "#60a5fa" },
+        { label: "P15B · TurboAR INT8 (7.8GB)", val: 27.84, max: 38, txt: "27.84 t/s (5.68×) · cos 0.99996 · 124 ms", col: "#22d3ee" },
+        { label: "P15B · Hybrid LoopD (All)",   val: 30.66, max: 38, txt: "30.66 t/s (6.26×) · +10% vs TurboAR", col: "#a78bfa" },
+        { label: "P15B · Hybrid LoopD (Code)",  val: 33.95, max: 38, txt: "33.95 t/s (6.93×) · +16% vs TurboAR", col: "#34d399" },
+        { label: "P15B · Code Edit (100% Eq)",  val: 34.66, max: 38, txt: "34.66 t/s (7.07×) · +26% · 100.00% 일치", col: "#34d399" },
+      ];
+      document.getElementById("p15-bars").innerHTML = rows.map((r) => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max)*100}%;background:${r.col}"></div></div>
+          <div class="bar-val" style="width:270px">${r.txt}</div>
+        </div>`).join("");
+    }
+
     drawPareto();
     renderP4Bars("toks");
     drawP1();
@@ -1070,6 +1127,7 @@
     drawP7();
     drawP8();
     drawP9();
+    drawP15();
   </script>
 </body>
 </html>

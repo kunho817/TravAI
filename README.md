@@ -20,6 +20,10 @@
 | **Phase 7B** | Zero-Copy Pinned Ring Pool Async Prefetch | **4-stage monotonic speedup**: `51.7 → 63.9 → 68.9 → 83.6 tok/s (+61.7%)`, **`P95 51.2 → 21.4 ms (-58.2%)`**, `Hit 79.0%`, `Prec 94.5%`. |
 | **Phase 8B** | Economic Memory Router ($N^*=12.1$) + LoRA Merge | **100% EM** across stable, one-off, and mid-stream volatile updates (All-Sleep fails volatile at `0%`), `-58.8%` tokens, `-75.1%` sleep cost, and **6.0% faster inference than All-RAG** (`5.22s vs 5.56s`). |
 | **Phase 9** | **LoopD (1-Loop Draft $K=4$ + 2-Loop Exact Verify)** | **100.0% bit-for-bit AR parity**, **0 MiB extra VRAM** (`165.4 MiB`); Sleep boosts acceptance **`5.8% → 25.6%`** (`1.99 tok/verify`), `Hit 94.3%`, NVMe **`-98.5%`**, **`92.0 tok/s` (+25.9% over Post-Sleep AR, 11.5× over Pre-Sleep AR)**. |
+| **Phase 10–11** | Scientific Validation + KV-Cached LoopD | Fixed Phase 4 trace isolation (`H: 3.73×`, exact `P(D<32) == Hit%`). KV-Cache jumped AR **`106.5 → 413.7 tok/s (3.88×)`**; uncovered **Verification Expert Explosion** on MoE. |
+| **Phase 12A–13** | Real 13.8 GB Pretrained `OLMoE-1B-7B-0125-Instruct` | Ran 6.9B (16L×64E, 13.8 GB BF16) on 12 GB RTX 3080 Ti (`4.0–7.1 GB` VRAM, `max_diff=0.0`); INT4 achieved `3.88×` compression (`93.2%` Hit in `3.35 GB` VRAM); Confidence-Gated Prefetch skipped 20,535 wasted transfers. |
+| **Phase 14A** | **`FastOLMoE` Batched BMM + `O(1)` Eviction** | **`6.42 → 21.08–22.35 tok/s` (`3.28×`, 100.0% parity)**; `O(1)` eviction resolved Phase 13's Python overhead so **`TravAI_Sleep` beat `LRU` by `+4.9%` including Sleep cost**. |
+| **Phase 15–15B** | **`TurboOLMoE` INT8 + Hybrid Parallel LoopD (`7.85 GB` VRAM)** | **0.99996 weight cosine vs BF16** (`98.44%` top-1); **`TurboAR 27.84 tok/s`** → **`Hybrid LoopD 30.66 tok/s`** overall (**6.26× vs Phase 12A**), **Code Editing `33.79–34.66 tok/s` (`1.23–1.26×` vs TurboAR, `100.00%` exact parity)**, **Coding `33.95 tok/s` (`1.16×` vs TurboAR)**. |
 
 ---
 
