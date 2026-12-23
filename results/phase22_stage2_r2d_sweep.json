@@ -1,0 +1,336 @@
+{
+  "model": "C:\\Users\\kunho\\TravAI_NVMe\\olmoe-1b-7b-q4_k_m.gguf",
+  "cases": [
+    {
+      "name": "01_AR_B1_K1_R1_3Tier",
+      "B": 1,
+      "K": 1,
+      "R2": 0,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 9.245,
+      "delta_vram_mib": 1927.0,
+      "bench": {
+        "mode": "r2d-causal",
+        "B": 1,
+        "K": 1,
+        "n_gen": 128,
+        "eval_ms": 6808.081,
+        "tok_s": 18.801186,
+        "ms_per_block": 53.188133,
+        "ms_per_round": 53.188133
+      },
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 11521,
+        "l2_hits": 3168,
+        "l3_nvme_reads": 7590,
+        "l3_nvme_mib": 10303.81,
+        "nvme_mib_per_tok": 80.5
+      }
+    },
+    {
+      "name": "02_AR_B1_K1_R2_3Tier",
+      "B": 1,
+      "K": 1,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 12.25,
+      "delta_vram_mib": 2067.0,
+      "bench": {
+        "mode": "r2d-causal",
+        "B": 1,
+        "K": 1,
+        "n_gen": 128,
+        "eval_ms": 8923.57,
+        "tok_s": 14.344035,
+        "ms_per_block": 69.715391,
+        "ms_per_round": 69.715391
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 18302,
+        "l2_hits": 3674,
+        "l3_nvme_reads": 11200,
+        "l3_nvme_mib": 15141.33,
+        "nvme_mib_per_tok": 118.29
+      }
+    },
+    {
+      "name": "03_R2D_B4_K1_R2_3Tier",
+      "B": 4,
+      "K": 1,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 7.933,
+      "delta_vram_mib": 2064.0,
+      "bench": {
+        "mode": "r2d-causal",
+        "B": 4,
+        "K": 1,
+        "n_gen": 128,
+        "eval_ms": 5041.053,
+        "tok_s": 25.39152,
+        "ms_per_block": 157.532906,
+        "ms_per_round": 157.532906
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 8164,
+        "l2_hits": 2649,
+        "l3_nvme_reads": 6247,
+        "l3_nvme_mib": 9126.53,
+        "nvme_mib_per_tok": 71.3
+      }
+    },
+    {
+      "name": "04_R2D_B4_K2_R2_3Tier",
+      "B": 4,
+      "K": 2,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 11.31,
+      "delta_vram_mib": 2061.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 4,
+        "K": 2,
+        "n_gen": 128,
+        "eval_ms": 8752.448,
+        "tok_s": 14.62448,
+        "ms_per_block": 273.514,
+        "ms_per_round": 136.757
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 16764,
+        "l2_hits": 5897,
+        "l3_nvme_reads": 7894,
+        "l3_nvme_mib": 11135.88,
+        "nvme_mib_per_tok": 87.0
+      }
+    },
+    {
+      "name": "05_R2D_B4_K3_R2_3Tier",
+      "B": 4,
+      "K": 3,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 16.7,
+      "delta_vram_mib": 2064.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 4,
+        "K": 3,
+        "n_gen": 128,
+        "eval_ms": 14061.481,
+        "tok_s": 9.102882,
+        "ms_per_block": 439.421281,
+        "ms_per_round": 146.47376
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 24959,
+        "l2_hits": 10211,
+        "l3_nvme_reads": 11875,
+        "l3_nvme_mib": 15975.52,
+        "nvme_mib_per_tok": 124.81
+      }
+    },
+    {
+      "name": "06_R2D_B8_K2_R2_3Tier",
+      "B": 8,
+      "K": 2,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 9.881,
+      "delta_vram_mib": 2035.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 8,
+        "K": 2,
+        "n_gen": 128,
+        "eval_ms": 7161.741,
+        "tok_s": 17.872749,
+        "ms_per_block": 447.608812,
+        "ms_per_round": 223.804406
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 9138,
+        "l2_hits": 5352,
+        "l3_nvme_reads": 6286,
+        "l3_nvme_mib": 9182.41,
+        "nvme_mib_per_tok": 71.74
+      }
+    },
+    {
+      "name": "07_R2D_B8_K3_R2_3Tier",
+      "B": 8,
+      "K": 3,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 9.812,
+      "delta_vram_mib": 2059.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 8,
+        "K": 3,
+        "n_gen": 128,
+        "eval_ms": 7166.32,
+        "tok_s": 17.861329,
+        "ms_per_block": 447.895,
+        "ms_per_round": 149.298333
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 14120,
+        "l2_hits": 5491,
+        "l3_nvme_reads": 5575,
+        "l3_nvme_mib": 8312.21,
+        "nvme_mib_per_tok": 64.94
+      }
+    },
+    {
+      "name": "08_R2D_B16_K2_R2_3Tier",
+      "B": 16,
+      "K": 2,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 7.947,
+      "delta_vram_mib": 2059.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 16,
+        "K": 2,
+        "n_gen": 128,
+        "eval_ms": 5197.768,
+        "tok_s": 24.625955,
+        "ms_per_block": 649.721,
+        "ms_per_round": 324.8605
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 4261,
+        "l2_hits": 3644,
+        "l3_nvme_reads": 6190,
+        "l3_nvme_mib": 9050.84,
+        "nvme_mib_per_tok": 70.71
+      }
+    },
+    {
+      "name": "09_R2D_B16_K4_R2_3Tier",
+      "B": 16,
+      "K": 4,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 512,
+      "returncode": 0,
+      "wall_s": 13.211,
+      "delta_vram_mib": 2066.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 16,
+        "K": 4,
+        "n_gen": 128,
+        "eval_ms": 10521.729,
+        "tok_s": 12.165301,
+        "ms_per_block": 1315.216125,
+        "ms_per_round": 328.804031
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 512,
+        "l1_hits": 8477,
+        "l2_hits": 8002,
+        "l3_nvme_reads": 9619,
+        "l3_nvme_mib": 13221.43,
+        "nvme_mib_per_tok": 103.29
+      }
+    },
+    {
+      "name": "10_R2D_B8_K2_R2_2Tier",
+      "B": 8,
+      "K": 2,
+      "R2": 1,
+      "cmoe": true,
+      "l2": 0,
+      "returncode": 0,
+      "wall_s": 10.674,
+      "delta_vram_mib": 2058.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 8,
+        "K": 2,
+        "n_gen": 128,
+        "eval_ms": 8184.984,
+        "tok_s": 15.638393,
+        "ms_per_block": 511.5615,
+        "ms_per_round": 255.78075
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000",
+      "travai_3tier": {
+        "l1_slots": 270,
+        "l2_cap": 0,
+        "l1_hits": 9138,
+        "l2_hits": 0,
+        "l3_nvme_reads": 22337,
+        "l3_nvme_mib": 28668.4,
+        "nvme_mib_per_tok": 223.97
+      }
+    },
+    {
+      "name": "11_R2D_B8_K2_R2_AllVRAM",
+      "B": 8,
+      "K": 2,
+      "R2": 1,
+      "cmoe": false,
+      "l2": 0,
+      "returncode": 0,
+      "wall_s": 3.779,
+      "delta_vram_mib": 4700.0,
+      "bench": {
+        "mode": "r2d-bidir",
+        "B": 8,
+        "K": 2,
+        "n_gen": 128,
+        "eval_ms": 391.854,
+        "tok_s": 326.652274,
+        "ms_per_block": 24.490875,
+        "ms_per_round": 12.245437
+      },
+      "travai_r2_log": "[TRAVAI-R2] enabled: n_phys=16 n_slot=24 loop=[4,12) passes=2 scale=1.000"
+    }
+  ]
+}
