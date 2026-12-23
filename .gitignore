@@ -12,6 +12,7 @@ travai/cuda_kernels/build/
 *.obj
 *.exp
 *.lib
+*.exe
 
 # Large model checkpoints, NVMe expert dumps, and downloaded datasets (reproducible via scripts)
 data/
