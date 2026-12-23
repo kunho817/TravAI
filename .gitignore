@@ -7,6 +7,11 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
+travai/cuda_kernels/build/
+*.pyd
+*.obj
+*.exp
+*.lib
 
 # Large model checkpoints, NVMe expert dumps, and downloaded datasets (reproducible via scripts)
 data/
